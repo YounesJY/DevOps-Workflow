@@ -1,0 +1,49 @@
+---
+title: Docker Track
+aliases:
+  - Docker MOC
+  - Docker index
+track: docker
+tags:
+  - docker
+  - moc
+---
+
+# Docker Track
+
+Sessions 1 to 14 of the course: the problem containers solve, the Docker tooling, and the primitives you use daily (images, containers, networking, storage, Dockerfile, registries).
+
+**Source:** `raw/docker/docker-kubernetes-course.ar.txt`, chapters 00:00:00 to 06:16:10.
+
+## Sessions
+
+| # | Session | Video | Status |
+| --- | --- | --- | --- |
+| 01 | [Containers: Introduction](01-containers-introduction.md) | 00:00:00 | Done |
+| 02 | [Container Architecture](02-container-architecture.md) | 00:19:49 | Done |
+| 03 | [Docker Introduction](03-docker-introduction.md) | 00:50:14 | Done |
+| 04 | [Installing Docker](04-installing-docker.md) | 01:07:38 | Done |
+| 05 | [Container = Application](05-container-is-application.md) | 01:27:17 | Done |
+| 06 | Docker Engine Architecture | 01:43:21 | Next |
+| 07 | Images Deep Dive | 01:51:17 | Planned |
+| 08 | Docker in VSCode | 02:37:17 | Planned |
+| 09 | Containers Deep Dive | 02:48:28 | Planned |
+| 10 | Networking | 03:03:40 | Planned |
+| 11 | Storage | 03:47:31 | Planned |
+| 12 | Containerizing an Application | 04:22:22 | Planned |
+| 13 | Dockerfile Deep Dive | 04:55:23 | Planned |
+| 14 | Image Registries | 06:05:38 | Planned |
+
+## Reading order
+
+The first three sessions are conceptual and build on each other:
+
+1. **[Containers: Introduction](01-containers-introduction.md)** explains why containers exist, by way of the cost of virtual machines.
+2. **[Container Architecture](02-container-architecture.md)** explains how they work, by way of the shared kernel, layers, namespaces, and cgroups.
+3. Session 03 introduces Docker as the tool that packaged those ideas for everyone.
+
+After that, the track moves to hands-on material: installing Docker, working with images and containers, then networking and storage.
+
+## Where this leads
+
+Networking and storage feed directly into [Docker Compose](../docker-compose/README.md), which composes those primitives into multi-container applications. Compose is the last stop before orchestration, covered in the [Swarm track](../swarm/README.md) and the [Kubernetes track](../kubernetes/README.md).

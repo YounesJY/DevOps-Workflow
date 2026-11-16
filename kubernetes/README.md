@@ -1,0 +1,37 @@
+---
+title: Kubernetes Track
+aliases:
+  - K8s MOC
+track: kubernetes
+tags:
+  - kubernetes
+  - orchestration
+  - moc
+---
+
+# Kubernetes Track
+
+The final and largest part of the course: from the concept, through the architecture, to a working deployment on Minikube.
+
+**Source:** chapters 08:36:37 to 10:18:41.
+
+## Sessions
+
+| # | Session | Video | Status |
+| --- | --- | --- | --- |
+| 01 | Introduction to Kubernetes | 08:36:37 | Planned |
+| 02 | High Level Architecture | 08:41:25 | Planned |
+| 03 | Installing Minikube | 08:56:10 | Planned |
+| 04 | Logical Architecture | 09:07:56 | Planned |
+| 05 | Sample Deployment | 09:23:26 | Planned |
+| 06 | Kubernetes in VSCode | 10:01:21 | Planned |
+| 07 | Jupyter in Containers | 10:05:52 | Planned |
+
+## Prerequisites
+
+- [Docker track](../docker/README.md) - Kubernetes runs container images, so images and containers must be clear
+- [Swarm track](../swarm/README.md) - the orchestrator concepts (scheduling, replicas, services) carry over, with different names
+
+## How to read it
+
+The first four sessions are architecture and setup. Session 05 is the practical one, and it assumes the vocabulary from 01 to 04. Sessions 06 and 07 are tooling and a closing demo.

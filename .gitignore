@@ -1,0 +1,10 @@
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Obsidian workspace state (layout, open tabs) - not content
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
