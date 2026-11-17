@@ -24,11 +24,11 @@ Sessions 1 to 14 of the course: the problem containers solve, the Docker tooling
 | 03 | [Docker Introduction](03-docker-introduction.md) | 00:50:14 | Done |
 | 04 | [Installing Docker](04-installing-docker.md) | 01:07:38 | Done |
 | 05 | [Container = Application](05-container-is-application.md) | 01:27:17 | Done |
-| 06 | Docker Engine Architecture | 01:43:21 | Next |
-| 07 | Images Deep Dive | 01:51:17 | Planned |
-| 08 | Docker in VSCode | 02:37:17 | Planned |
-| 09 | Containers Deep Dive | 02:48:28 | Planned |
-| 10 | Networking | 03:03:40 | Planned |
+| 06 | [Docker Engine Architecture](06-docker-engine-architecture.md) | 01:43:21 | Done |
+| 07 | [Images Deep Dive](07-images-deep-dive.md) | 01:51:17 | Done |
+| 08 | [Docker in VSCode](08-docker-in-vscode.md) | 02:37:17 | Done |
+| 09 | [Containers Deep Dive](09-containers-deep-dive.md) | 02:48:28 | Done |
+| 10 | Networking | 03:03:40 | Next |
 | 11 | Storage | 03:47:31 | Planned |
 | 12 | Containerizing an Application | 04:22:22 | Planned |
 | 13 | Dockerfile Deep Dive | 04:55:23 | Planned |
