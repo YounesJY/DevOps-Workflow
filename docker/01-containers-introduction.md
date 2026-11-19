@@ -4,7 +4,7 @@ aliases:
   - What is a container
   - Container Introduction
 track: docker
-session: 00:00:00 - 00:19:49
+session: "00:00:00 - 00:19:49"
 source: Docker and Kubernetes course (Arabic)
 tags:
   - docker
