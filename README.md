@@ -7,6 +7,7 @@ tags:
   - moc
   - docker
   - kubernetes
+  - ai-assisted
 ---
 
 # Docker and Kubernetes Notes
@@ -28,12 +29,15 @@ Start here if you are new: [Containers: Introduction](docker/01-containers-intro
 
 ## How these notes were made
 
-The video has no captions, so the audio was transcribed locally with Whisper and then converted into structured notes.
+The video has no captions, so the audio was transcribed locally with Whisper and then converted into structured notes by an AI coding agent, one session per pass. Each document was reviewed and corrected by hand. The agent's instructions, including the rules for uncertainty and verification, are published rather than hidden, so the output can be audited and the process repeated.
 
 - Source transcript: `raw/docker/docker-kubernetes-course.ar.txt` (Arabic)
 - Per-session English transcripts: `raw/docker/en/`
 - Commands and technical claims are checked against the instructor's repository, `github.com/ahmedsami76/AraBigData`, and current documentation
 - Anything uncertain or outdated is marked with `> ⚠️ Verify:`
+- Transcripts were machine-generated, so commands were reconstructed from context and dialect terms were translated by meaning
+
+The full method, including the prompt handed to an agent, is in [PLAYBOOK.md](PLAYBOOK.md). Consistency is enforced by `python3 scripts/check-docs.py`.
 
 ## Content that aged
 
