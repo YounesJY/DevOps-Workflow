@@ -16,7 +16,7 @@ tags:
 
 # Containers Deep Dive
 
-[Docker track](README.md) · **Previous:** [Docker in VSCode](08-docker-in-vscode.md)
+[Docker track](README.md) · **Previous:** [Docker in VSCode](08-docker-in-vscode.md) · **Next:** [Networking](10-networking.md)
 
 ## 1. What Is a Container, in One Line?
 

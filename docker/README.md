@@ -28,9 +28,9 @@ Sessions 1 to 14 of the course: the problem containers solve, the Docker tooling
 | 07 | [Images Deep Dive](07-images-deep-dive.md) | 01:51:17 | Done |
 | 08 | [Docker in VSCode](08-docker-in-vscode.md) | 02:37:17 | Done |
 | 09 | [Containers Deep Dive](09-containers-deep-dive.md) | 02:48:28 | Done |
-| 10 | Networking | 03:03:40 | Next |
-| 11 | Storage | 03:47:31 | Planned |
-| 12 | Containerizing an Application | 04:22:22 | Planned |
+| 10 | [Networking](10-networking.md) | 03:03:40 | Done |
+| 11 | [Storage](11-storage.md) | 03:47:31 | Done |
+| 12 | Containerizing an Application | 04:22:22 | Next |
 | 13 | Dockerfile Deep Dive | 04:55:23 | Planned |
 | 14 | Image Registries | 06:05:38 | Planned |
 
