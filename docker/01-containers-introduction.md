@@ -4,7 +4,7 @@ aliases:
   - What is a container
   - Container Introduction
 track: docker
-session: "00:00:00 - 00:19:49"
+session: 00:00:00 - 00:19:49
 source: Docker and Kubernetes course (Arabic)
 tags:
   - docker
@@ -32,13 +32,13 @@ The course walks from the problem containers solve, through Docker, to orchestra
 | 8    | Docker Swarm and Docker Stack | 07:04:52  |
 | 9    | Introduction to Kubernetes    | 08:36:37  |
 
-The closing line of the intro sets the goal: "how we can put the snakes in the box" - containers first, orchestration second.
+The closing line of the intro sets the goal: "how we can put the snakes in the box" - **containers first**, **orchestration second**.
 
 ---
 
 ## 2. What Is a Container?
 
-The instructor's first definition is deliberately loose, and he says so: the idea may raise more questions than it answers at this stage.
+The instructor's first definition is deliberately loose, and he says so: the idea **may raise more questions** than it answers at this stage.
 
 **A container is a fast, lightweight way to bundle an application together with everything it requires, and to deploy that bundle efficiently.**
 
@@ -73,15 +73,15 @@ The starting point is a physical server:
 2. Install an operating system on it.
 3. Install your applications and their dependencies on that OS.
 
-This works until you need a second application. The obvious move is a second physical server, with its own OS, its own installation, and its own maintenance. The pattern repeats for every new application, and for every application that needs a different OS.
+This works until you need a second application. The obvious move is a second physical server, with its own OS, its own installation, and its own maintenance. **The pattern repeats for every new application**, and for every application that needs a different OS.
 
 The waste shows up when the hardware is large:
 
-- A machine with 16 or more cores sits mostly idle because one workload cannot consume it.
-- Different applications need different operating systems, so you buy a separate machine for each.
+- A machine with 16 or more cores sits **mostly idle** because **one workload cannot consume it**.
+- Different applications **need different** operating systems, so you buy a separate machine for each.
 - Security and performance isolation push you toward one dedicated server per role: one for the web tier, one for the database.
 
-> ⚠️ Verify: The transcript gives "16 cores" and then a second, much larger figure that came through as "238 cores". The exact number is unreliable; the point is that physical servers are routinely far larger than the single workload they host.
+> ⚠️ Verify: The transcript gives "16 cores" and then a second, much larger figure that came through as "238 cores". The exact number is unreliable; **the point** is that physical servers are routinely far larger than the single workload they host.
 
 ---
 
@@ -107,9 +107,7 @@ When you allocate 4 cores and 8 GB of RAM to a VM, the hypervisor carves them ou
 | **Type 1 (bare metal)** | The hardware directly, no host OS underneath    | VMware ESXi-class hypervisors           |
 | **Type 2 (hosted)**     | An existing operating system, as an application | VMware Workstation, VirtualBox, Hyper-V |
 
-The distinction matters for what "the machine" means: with type 1, the first thing the server does at boot is virtualize; with type 2, the host OS boots first and the hypervisor is just another program.
-
-> ⚠️ Verify: The transcript names VMware Workstation, VirtualBox and Hyper-V, and describes type 1 as installing straight onto hardware, but the product names in the type 1 row are not clearly captured. Confirm against the video before quoting specific products.
+**The distinction matters** for what "the machine" means: with type 1, the first thing the server does at boot is **virtualize**; with type 2, **the host OS boots first** and the hypervisor is **just another program**.
 
 ### 5.2 Can VMs span machines?
 
@@ -145,9 +143,9 @@ This is the central argument of the chapter.
 | **Licensing**                      | Non-Linux guests need licenses, and support contracts                 |
 | **People**                         | Someone must understand the OS and keep it healthy                    |
 
-The instructor calls this the OS tax: resources and effort spent on the operating system rather than on the application.
+The instructor calls this **the OS tax**: resources and effort spent on the operating system **rather than** on the application.
 
-The tax grows with scale. A front end behind a load balancer that takes a thousand requests per second may need 40, 50, or 60 instances, plus the same count again on the back end. Each instance repeats the full OS cost, and the OS cost is often larger than the application itself.
+**The tax grows with scale**. A front end behind a load balancer that takes a thousand requests per second may need 40, 50, or 60 instances, plus the same count again on the back end. **Each instance repeats the full OS cost**, and the OS cost is often larger than the application itself.
 
 ---
 
@@ -164,7 +162,7 @@ But three problems remain:
 2. **You still need a template per configuration.** Node, Hadoop, or a specific database setup each need their own prepared image.
 3. **The application is still separate.** A template gives you a machine. The application bundle and its dependencies are a different concern, and they still have to be installed and kept in sync.
 
-The instructor's test case is blunt: a developer should be able to hand over an application bundle and say "run any number of copies of this", without the receiver knowing how the installation works or what is inside the bundle. A VM template cannot express that.
+The instructor's test case is blunt: a developer should be able to hand over an application bundle and say "run any number of copies of this", without the receiver knowing how the installation works or what is inside the bundle. **A VM template cannot express that**.
 
 ---
 
