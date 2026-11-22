@@ -282,10 +282,19 @@ The loop:
 1. Read the claim in the transcript.
 2. Check it against the maintainer's repo or the official documentation.
 3. If it still holds, state it plainly.
-4. If it has changed, state what he said and what is true now.
+4. If it has changed, keep both versions in the body, in this shape:
+
+   ```markdown
+   **As taught:** `COPY` will not create the destination directory.
+
+   **Current:** Docker creates a missing destination directory, along with any missing parents.
+   ```
+
 5. If it cannot be checked, write a `> ⚠️ Verify:` note naming exactly what needs confirming.
 
-Never silently modernise. The notes are a record of the course plus a correction layer, and the correction layer has to be visible.
+Never silently modernise. The notes are a record of the course plus a correction layer, and the correction layer has to be visible - which is why the teaching is not deleted when it is corrected. A reader needs to know what the video says, because the video is what they came from; and what is true now, because that is what they will run.
+
+Use the pair for real divergences only. Framing that is merely my interpretation does not become an "As taught" claim; it is edited to match what he actually said.
 
 ### 5.6 Failure modes seen in practice
 
