@@ -30,8 +30,8 @@ Sessions 1 to 14 of the course: the problem containers solve, the Docker tooling
 | 09 | [Containers Deep Dive](09-containers-deep-dive.md) | 02:48:28 | Done |
 | 10 | [Networking](10-networking.md) | 03:03:40 | Done |
 | 11 | [Storage](11-storage.md) | 03:47:31 | Done |
-| 12 | Containerizing an Application | 04:22:22 | Next |
-| 13 | Dockerfile Deep Dive | 04:55:23 | Planned |
+| 12 | [Containerizing an Application](12-containerizing-an-application.md) | 04:22:22 | Done |
+| 13 | Dockerfile Deep Dive | 04:55:23 | Next |
 | 14 | Image Registries | 06:05:38 | Planned |
 
 ## Reading order
