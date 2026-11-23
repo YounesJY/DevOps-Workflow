@@ -16,7 +16,7 @@ tags:
 
 # Containerizing an Application
 
-[Docker track](README.md) · **Previous:** [Storage](11-storage.md)
+[Docker track](README.md) · **Previous:** [Storage](11-storage.md) · **Next:** [Dockerfile Deep Dive](13-dockerfile-deep-dive.md)
 
 ## 1. Why Is `docker commit` Not Enough?
 
