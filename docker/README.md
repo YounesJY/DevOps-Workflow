@@ -32,7 +32,7 @@ Sessions 1 to 14 of the course: the problem containers solve, the Docker tooling
 | 11 | [Storage](11-storage.md) | 03:47:31 | Done |
 | 12 | [Containerizing an Application](12-containerizing-an-application.md) | 04:22:22 | Done |
 | 13 | [Dockerfile Deep Dive](13-dockerfile-deep-dive.md) | 04:55:23 | Done |
-| 14 | Image Registries | 06:05:38 | Next |
+| 14 | [Image Registries](14-image-registries.md) | 06:05:38 | Done |
 
 ## Reading order
 

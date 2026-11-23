@@ -17,7 +17,7 @@ tags:
 
 # Dockerfile Deep Dive
 
-[Docker track](README.md) · **Previous:** [Containerizing an Application](12-containerizing-an-application.md)
+[Docker track](README.md) · **Previous:** [Containerizing an Application](12-containerizing-an-application.md) · **Next:** [Image Registries](14-image-registries.md)
 
 ## 1. What Did the First Dockerfile Leave Out?
 

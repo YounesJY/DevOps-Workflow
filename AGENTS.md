@@ -41,17 +41,18 @@ As of 2026-11-23.
 
 | Track | Chapter range | Written | Total | Next |
 | --- | --- | --- | --- | --- |
-| Docker | 00:00:00 - 06:16:10 | 13 | 14 | `docker/14-image-registries.md` at 06:05:38 |
+| Docker | 00:00:00 - 06:16:10 | 14 | 14 | Complete |
 | Docker Compose | 06:16:10 - 07:04:52 | 0 | 1 | `docker-compose/01-docker-compose.md` at 06:16:10 |
 | Swarm | 07:04:52 - 08:36:37 | 0 | 3 | `swarm/01-docker-swarm.md` at 07:04:52 |
 | Kubernetes | 08:36:37 - 10:18:41 | 0 | 7 | `kubernetes/01-kubernetes-introduction.md` at 08:36:37 |
 
-Written so far: `docker/01` through `docker/13`, each with a matching English transcript in `raw/docker/en/`.
+Written so far: `docker/01` through `docker/14`, each with a matching English transcript in `raw/docker/en/`.
 
 History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed.
 
 ### Open items
 
+- The Docker track is complete: 14 documents, including the VSCode session and the registry chapter.
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
 - Nothing in the Compose, Swarm, or Kubernetes tracks has been written beyond the hubs.
 
@@ -59,7 +60,6 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 
 | Track | # | Title | Start |
 | --- | --- | --- | --- |
-| Docker | 14 | Image Registries | 06:05:38 |
 | Compose | 01 | Docker Compose | 06:16:10 |
 | Swarm | 01 | Docker Swarm | 07:04:52 |
 | Swarm | 02 | Docker Stack | 08:04:17 |
