@@ -19,7 +19,7 @@ One session, and it is the practical bridge between single containers and orches
 
 | # | Session | Video | Status |
 | --- | --- | --- | --- |
-| 01 | Docker Compose | 06:16:10 | Planned |
+| 01 | [Docker Compose](01-docker-compose.md) | 06:16:10 | Done |
 
 ## Prerequisites
 
