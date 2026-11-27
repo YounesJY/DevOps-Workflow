@@ -16,7 +16,7 @@ tags:
 
 # Docker Compose
 
-[Docker Compose track](README.md) · **Previous:** [Image Registries](../docker/14-image-registries.md) · **Next:** [Docker Swarm track](../swarm/README.md)
+[Docker Compose track](README.md) · **Previous:** [Image Registries](../docker/14-image-registries.md) · **Next:** [Docker Swarm](../swarm/01-docker-swarm.md)
 
 ## 1. Why Is One Container Not an Application?
 

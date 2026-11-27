@@ -9,9 +9,11 @@ tags:
 
 # AGENTS.md
 
-Instructions for an AI agent continuing work in this repository. A human reader wants [PLAYBOOK.md](PLAYBOOK.md); an agent wants this page and that one, in that order.
+Instructions for an AI agent continuing work in this repository. A human reader wants [PLAYBOOK.md](PLAYBOOK.md); an agent wants this page, that one, and then [HANDOFF.md](HANDOFF.md), in that order.
 
 This file is maintained. If you finish a document and the state below is stale, update it in the same turn. A stale AGENTS.md is worse than none, because the next session trusts it.
+
+`AGENTS.md` holds the durable rules and the track map. [HANDOFF.md](HANDOFF.md) holds the volatile state: the exact working-tree contents, the next chapter brief, the commit command, and the traps discovered so far. When the two disagree about progress, `HANDOFF.md` is newer; when they disagree about a rule, this file wins.
 
 ---
 
@@ -37,31 +39,31 @@ The method - transcript acquisition, chapter mapping, document anatomy, verifica
 
 ## 3. Current state
 
-As of 2026-11-25.
+As of 2026-11-26.
 
 | Track | Chapter range | Written | Total | Next |
 | --- | --- | --- | --- | --- |
 | Docker | 00:00:00 - 06:16:10 | 14 | 14 | Complete |
 | Docker Compose | 06:16:10 - 07:04:52 | 1 | 1 | Complete |
-| Swarm | 07:04:52 - 08:36:37 | 0 | 3 | `swarm/01-docker-swarm.md` at 07:04:52 |
+| Swarm | 07:04:52 - 08:36:37 | 1 | 3 | `swarm/02-docker-stack.md` at 08:04:17 |
 | Kubernetes | 08:36:37 - 10:18:41 | 0 | 7 | `kubernetes/01-kubernetes-introduction.md` at 08:36:37 |
 
-Written so far: `docker/01` through `docker/14` and `docker-compose/01`, each with a matching English transcript in `raw/docker/en/`.
+Written so far: `docker/01` through `docker/14`, `docker-compose/01`, and `swarm/01`, each with a matching English transcript in `raw/docker/en/`.
 
-History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed.
+History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the next chapter brief are in [HANDOFF.md](HANDOFF.md).
 
 ### Open items
 
 - The Docker track is complete: 14 documents, including the VSCode session and the registry chapter.
 - The Docker Compose track is complete: one document, `docker-compose/01-docker-compose.md`.
+- The Swarm track is underway: `swarm/01-docker-swarm.md` is written; Stack and Portainer remain.
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
-- Nothing in the Swarm or Kubernetes tracks has been written beyond the hubs.
+- The Kubernetes track has nothing written beyond the hub.
 
 ### Remaining chapter map
 
 | Track | # | Title | Start |
 | --- | --- | --- | --- |
-| Swarm | 01 | Docker Swarm | 07:04:52 |
 | Swarm | 02 | Docker Stack | 08:04:17 |
 | Swarm | 03 | Portainer | 08:27:15 |
 | Kubernetes | 01 | Kubernetes Introduction | 08:36:37 |
@@ -173,3 +175,5 @@ Do not re-litigate these; they were reviewed:
 ## 8. Keeping this file useful
 
 Update section 3 after every document: the progress table, the next chapter, and the commit line. Update section 7 only when a style decision changes. Keep the whole file under roughly 200 lines; when it grows, move detail into PLAYBOOK.md rather than letting this page become a second method.
+
+Update [HANDOFF.md](HANDOFF.md) in the same turn as section 3. It carries the detail that would make this file too long: the working-tree list, the per-chapter brief, the source-line anchors, and the known traps. If a new trap is discovered while writing a document, record it in `HANDOFF.md` section 8 before finishing the turn.
