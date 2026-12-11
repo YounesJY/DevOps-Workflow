@@ -16,7 +16,7 @@ tags:
 
 # Kubernetes High Level Architecture
 
-[Kubernetes track](README.md) · **Previous:** [Introduction to Kubernetes](01-kubernetes-introduction.md)
+[Kubernetes track](README.md) · **Previous:** [Introduction to Kubernetes](01-kubernetes-introduction.md) · **Next:** [Installing Minikube](03-installing-minikube.md)
 
 ## 1. What Does the Control Plane Do?
 
