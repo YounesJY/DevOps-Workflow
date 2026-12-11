@@ -30,12 +30,12 @@ Update this file at the end of every document, in the same turn as the hub and `
 | Date | 2026-12-11 |
 | Repository | `/home/unisjy/Documents/DevOpsWorkflow` (not the session's default directory; `cd` first) |
 | Branch | `main` |
-| Last content commit | `682737a Add Portainer note and close the Swarm track` |
-| Ahead of `origin/main` | 0 commits; `main` is pushed through `682737a` |
+| Last content commit | `9e7e402 Add Kubernetes introduction and open the track` |
+| Ahead of `origin/main` | 0 commits; `main` is pushed through `9e7e402` |
 | Working tree | Only the unrelated `docker/06` diff; see section 3 |
-| Checker | 45 files, 0 errors, 0 warnings |
+| Checker | 47 files, 0 errors, 0 warnings |
 
-The Swarm work is pushed: `632ae55`, `78f2cf9`, `c8967f9`, `4de07d4`, `279baa2`, `15fe7ec`, and `682737a`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
+The Swarm and Kubernetes 01 work is pushed through `9e7e402`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
 
 ### Cold start
 
@@ -46,7 +46,7 @@ git log --oneline -3
 python3 scripts/check-docs.py
 ```
 
-Expected: the checker prints `checked 45 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
+Expected: the checker prints `checked 47 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
 
 Do not assume the session directory is the repository. This session opened in `/home/unisjy/Documents/AI-Workflow`, which is a different, older directory. Every command in this file assumes the `cd` above.
 
@@ -59,11 +59,11 @@ Do not assume the session directory is the repository. This session opened in `/
 | Docker | 14 | 14 | Complete |
 | Docker Compose | 1 | 1 | Complete |
 | Swarm | 3 | 3 | Complete |
-| Kubernetes | 0 | 7 | Not started |
+| Kubernetes | 1 | 7 | In progress; Kubernetes 01 is written |
 
 Every published document has a matching English transcript in `raw/docker/en/` with the same filename. The Arabic source is `raw/docker/docker-kubernetes-course.ar.txt` and is never linked from a published page.
 
-The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03.
+The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03. The Kubernetes track has started with the introduction in 01.
 
 ### What already exists
 
@@ -87,6 +87,7 @@ The Docker track covers containers, architecture, installation, images, VSCode, 
 | Swarm | `swarm/01-docker-swarm.md` | Cluster, services, routing mesh, updates |
 | Swarm | `swarm/02-docker-stack.md` | Stack file, secrets, networks, deploy, limits |
 | Swarm | `swarm/03-portainer.md` | Stack install, UI tour, limits, track close |
+| Kubernetes | `kubernetes/01-kubernetes-introduction.md` | Definition, history, name, Swarm comparison, track plan |
 
 Every one of these has a transcript in `raw/docker/en/` with the same filename. Cross-link only to files in this table plus the hubs; a forward link to an unwritten chapter is a broken link.
 
@@ -125,6 +126,28 @@ Portainer decisions already made:
 
 `HANDOFF.md` is process material and is committed separately, after the snapshot describes the clean tree. If review changes either chapter, update the matching transcript in the same follow-up commit; do not amend `15fe7ec` or `682737a`. Never include `docker/06-docker-engine-architecture.md` in a commit unless the user asks about that diff.
 
+### Committed: Kubernetes 01
+
+| File | State |
+| --- | --- |
+| `kubernetes/01-kubernetes-introduction.md` | Committed at `9e7e402`; 9 sections, about 2,000 words |
+| `raw/docker/en/01-kubernetes-introduction.md` | Committed; full session transcript, 08:36:37 to 08:41:25 |
+| `kubernetes/README.md` | Committed: row 01 `Done`, row 02 `Next` |
+| `swarm/03-portainer.md` | Committed: `Next` points to Kubernetes 01 |
+| `AGENTS.md` | Committed: Kubernetes 1/7, next K8s 02 |
+| `HANDOFF.md` | This snapshot, committed separately |
+| `docker/06-docker-engine-architecture.md` | Pre-existing table-alignment diff; not part of this work |
+
+The document covers the continuation of the Swarm service idea, the official definition, the Borg/CNCF history, the Greek name, the cloud market, the difficulty of the component map, the manager/worker comparison, the four-step plan for the track, and the prerequisites.
+
+Kubernetes 01 decisions already made:
+
+- One `As taught` / `Current` pair: the lecture calls Kubernetes a project of about twenty years that began at Google as Borg; current history has Borg as the ancestor, Kubernetes open-sourced in 2014, accepted by the CNCF in 2016, graduated in 2018.
+- One `> ⚠️ Verify:` note: the "billions of containers per day" figure, attributed to Google and left as an order of magnitude.
+- The "no cloud without Kubernetes" claim is attributed to the instructor and qualified: every major cloud offers managed Kubernetes, but not every cloud service runs on it.
+- The component names (`API server`, scheduler, etc.) are deliberately left to session 02; this document ends where the chapter ends, mid-comparison.
+- The hub row uses the README's title, "Introduction to Kubernetes", which matches the H1.
+
 Before a content commit:
 
 ```bash
@@ -135,42 +158,43 @@ git diff --stat
 
 ---
 
-## 4. Next unit: Kubernetes Introduction
+## 4. Next unit: Kubernetes High Level
 
 | Field | Value |
 | --- | --- |
-| Document | `kubernetes/01-kubernetes-introduction.md` |
-| Transcript | `raw/docker/en/01-kubernetes-introduction.md` |
+| Document | `kubernetes/02-kubernetes-high-level.md` |
+| Transcript | `raw/docker/en/02-kubernetes-high-level.md` |
 | Hub | `kubernetes/README.md` |
-| Session | 08:36:37 to 08:41:25 |
-| Source lines | Approximately 7293 to 7368 |
+| Session | 08:41:25 to 08:56:10 |
+| Source lines | Approximately 7369 to 7585 |
 
 ```bash
 cd /home/unisjy/Documents/DevOpsWorkflow
-grep -n '^\[08:36:3' raw/docker/docker-kubernetes-course.ar.txt
 grep -n '^\[08:41:2' raw/docker/docker-kubernetes-course.ar.txt
-sed -n '7293,7368p' raw/docker/docker-kubernetes-course.ar.txt
+grep -n '^\[08:56:1' raw/docker/docker-kubernetes-course.ar.txt
+sed -n '7369,7585p' raw/docker/docker-kubernetes-course.ar.txt
 ```
 
-The session is the opening of the Kubernetes track and the second half of a transition that begins in the Portainer transcript. It finishes the service and replica idea from Swarm, then introduces Kubernetes as a CNCF project with a history behind it: Google Borg, the donation to the Cloud Native Computing Foundation, and the name's Greek root (helmsman or captain), which the instructor ties to containers on a ship.
+This is the architecture session the introduction promised. It continues the manager/worker comparison exactly where 01 stopped, then walks the control plane and the node components. Expect the `API server` as the front door of the cluster, `kubectl` as the main client, dashboards and REST clients as alternatives, the store for cluster state, the scheduler, the controller manager, and the worker-side agents.
 
-The teaching plan he states in this session is the map for the track: a high-level architecture, a small installation, the basic components, and a sample deployment. The last part of the slice starts the manager/worker comparison to Swarm, which continues into session 02 at 08:41:25. Read the slice boundary carefully: the manager-node explanation begins around 08:40:38 and the `API server` discussion is already in the next session.
+The session is about twice as long as 01 and is the densest explanation in the track. Read it twice: once for the component map, once for the exact responsibilities and the analogies to the Docker engine.
 
 Points to settle while writing:
 
-- Keep the Swarm comparison explicit and link `swarm/01-docker-swarm.md` and `swarm/02-docker-stack.md`; the instructor builds on both.
-- The history (Borg, CNCF, the name) is version-independent, but the claim "no cloud without Kubernetes" is his framing, not a fact. Attribute it.
-- Do not pre-write the architecture chapter. Session 01 states the plan; session 02 fills it in.
-- The session ends mid-comparison. Do not resolve it with content from the next slice; end the document where the chapter ends, or note that the comparison continues.
-- The Kubernetes hub is written but every row is `Planned`. The first document sets the pattern for the track.
+- Keep the Docker parallel the instructor draws: `API server` is the front door, the way the Docker daemon receives client commands.
+- The session introduces names that later sessions reuse. Get the spelling right and define each one once.
+- The store for cluster state is a critical component; verify its name and role from the official docs rather than relying on the ASR.
+- Expect a detour into dashboards and clients. It is context, not a second architecture.
+- Do not drift into Minikube; the install is session 03.
+- The transcript's ASR is heavily mangled in this slice. Verify every component name before publishing it.
 
-After this document, session 02 (`kubernetes/02-kubernetes-high-level.md`) continues the architecture at 08:41:25.
+After this document, session 03 (`kubernetes/03-installing-minikube.md`) installs the local cluster at 08:56:10.
 
 ---
 
 ## 5. Kubernetes track
 
-Seven documents, one per session. The hub is `kubernetes/README.md`; all rows are still `Planned`. Update the hub row only when a document exists.
+Seven documents, one per session. The hub is `kubernetes/README.md`; row 01 is `Done`, row 02 is `Next`, and the rest are `Planned`. Update the hub row only when a document exists.
 
 | # | Title | Start | Approx. source lines | Anchor |
 | --- | --- | --- | --- | --- |
@@ -342,8 +366,8 @@ Demo specifics from the course:
 
 1. `cd /home/unisjy/Documents/DevOpsWorkflow`.
 2. Run `git status --short` and `git log --oneline -3`. Compare with section 3; if the tree changed, the user reviewed or committed something.
-3. Run `python3 scripts/check-docs.py`. It should print 45 files and no errors.
-4. The Swarm chapters are committed and pushed through `682737a`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
+3. Run `python3 scripts/check-docs.py`. It should print 47 files and no errors.
+4. The Swarm chapters and Kubernetes 01 are committed and pushed through `9e7e402`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
 5. Read the next slice from the Arabic transcript with the timestamp anchors in section 4. Read it twice: once for the argument, once for the commands and the corrections.
 6. Check the instructor's repository and current documentation for every command and version claim. Keep divergences as pairs; keep unknowns as verify notes.
 7. Write the document, then the English transcript. Do not batch two chapters.
@@ -358,11 +382,12 @@ If the user asks to continue in the same session, still finish the current docum
 ## 9. Open items and risks
 
 - Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
-- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after the Swarm track`.
-- The Swarm hub, both `Next:` lines, and `AGENTS.md` describe a complete Swarm track, so they are consistent with the committed documents.
+- Kubernetes 01 is committed (`9e7e402`) and pushed, with its transcript, hub row, Portainer `Next:` line, and the `AGENTS.md` update.
+- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Kubernetes 01`.
+- The Swarm hub, both `Next:` lines, and `AGENTS.md` describe a complete Swarm track; the Kubernetes hub points from 01 to 02.
 - `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- `origin/main` is up to date through `682737a`. Push again only when the user asks.
+- `origin/main` is up to date through `9e7e402`. Push again only when the user asks.
 - Portainer's manifest URL, image tags, setup token, and ports are the most likely to go stale. The document pins the current CE flow; re-check it before relying on the commands.
 - The Stack demo repository may have changed since the course. The current `docker-stack.yml` was checked on 2026-12-10; if the video's file differs, record the difference rather than inventing a version.
 - The Kubernetes sessions are the least understood part of the remaining work. Do not pre-write them from their titles. The first read of each slice decides the outline.
