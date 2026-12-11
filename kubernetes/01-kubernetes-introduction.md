@@ -15,7 +15,7 @@ tags:
 
 # Introduction to Kubernetes
 
-[Kubernetes track](README.md) · **Previous:** [Portainer](../swarm/03-portainer.md)
+[Kubernetes track](README.md) · **Previous:** [Portainer](../swarm/03-portainer.md) · **Next:** [High Level Architecture](02-kubernetes-high-level.md)
 
 ## 1. Where Does Kubernetes Pick Up?
 
