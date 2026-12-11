@@ -21,8 +21,8 @@ Docker's own orchestrator, plus the pieces that surround it: stacks and Portaine
 | # | Session | Video | Status |
 | --- | --- | --- | --- |
 | 01 | [Docker Swarm](01-docker-swarm.md) | 07:04:52 | Done |
-| 02 | Docker Stack | 08:04:17 | Next |
-| 03 | Portainer | 08:27:15 | Planned |
+| 02 | [Docker Stack](02-docker-stack.md) | 08:04:17 | Done |
+| 03 | [Portainer](03-portainer.md) | 08:27:15 | Done |
 
 ## Prerequisites
 

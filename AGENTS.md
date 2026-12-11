@@ -39,16 +39,16 @@ The method - transcript acquisition, chapter mapping, document anatomy, verifica
 
 ## 3. Current state
 
-As of 2026-11-26.
+As of 2026-12-11.
 
 | Track | Chapter range | Written | Total | Next |
 | --- | --- | --- | --- | --- |
 | Docker | 00:00:00 - 06:16:10 | 14 | 14 | Complete |
 | Docker Compose | 06:16:10 - 07:04:52 | 1 | 1 | Complete |
-| Swarm | 07:04:52 - 08:36:37 | 1 | 3 | `swarm/02-docker-stack.md` at 08:04:17 |
+| Swarm | 07:04:52 - 08:36:37 | 3 | 3 | Complete |
 | Kubernetes | 08:36:37 - 10:18:41 | 0 | 7 | `kubernetes/01-kubernetes-introduction.md` at 08:36:37 |
 
-Written so far: `docker/01` through `docker/14`, `docker-compose/01`, and `swarm/01`, each with a matching English transcript in `raw/docker/en/`.
+Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01`, `swarm/02`, and `swarm/03`, each with a matching English transcript in `raw/docker/en/`.
 
 History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the next chapter brief are in [HANDOFF.md](HANDOFF.md).
 
@@ -56,7 +56,7 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 
 - The Docker track is complete: 14 documents, including the VSCode session and the registry chapter.
 - The Docker Compose track is complete: one document, `docker-compose/01-docker-compose.md`.
-- The Swarm track is underway: `swarm/01-docker-swarm.md` is written; Stack and Portainer remain.
+- The Swarm track is complete: the cluster, the stack, and the Portainer session.
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
 - The Kubernetes track has nothing written beyond the hub.
 
@@ -64,8 +64,6 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 
 | Track | # | Title | Start |
 | --- | --- | --- | --- |
-| Swarm | 02 | Docker Stack | 08:04:17 |
-| Swarm | 03 | Portainer | 08:27:15 |
 | Kubernetes | 01 | Kubernetes Introduction | 08:36:37 |
 | Kubernetes | 02 | Kubernetes High Level | 08:41:25 |
 | Kubernetes | 03 | Minikube | 08:56:10 |

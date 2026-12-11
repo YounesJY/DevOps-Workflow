@@ -16,7 +16,7 @@ tags:
 
 # Docker Swarm
 
-[Swarm track](README.md) · **Previous:** [Docker Compose](../docker-compose/01-docker-compose.md)
+[Swarm track](README.md) · **Previous:** [Docker Compose](../docker-compose/01-docker-compose.md) · **Next:** [Docker Stack](02-docker-stack.md)
 
 ## 1. Why Is One Host Not Enough?
 
