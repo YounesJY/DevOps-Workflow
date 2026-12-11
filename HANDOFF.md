@@ -27,15 +27,15 @@ Update this file at the end of every document, in the same turn as the hub and `
 
 | Item | Value |
 | --- | --- |
-| Date | 2026-11-27 |
+| Date | 2026-12-11 |
 | Repository | `/home/unisjy/Documents/DevOpsWorkflow` (not the session's default directory; `cd` first) |
 | Branch | `main` |
-| Last content commit | `4de07d4 Add Docker Swarm note and open the Swarm track` |
-| Ahead of `origin/main` | 5 commits, including this handoff commit; nothing has been pushed |
-| Working tree | Only the pre-existing `docker/06` diff; see section 3 |
-| Checker | 41 files, 0 errors, 0 warnings |
+| Last content commit | `682737a Add Portainer note and close the Swarm track` |
+| Ahead of `origin/main` | 0 commits; `main` is pushed through `682737a` |
+| Working tree | Only the unrelated `docker/06` diff; see section 3 |
+| Checker | 45 files, 0 errors, 0 warnings |
 
-The four content commits are `632ae55`, `78f2cf9`, `c8967f9`, and `4de07d4`; the handoff is the fifth. Do not push unless the user asks. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
+The Swarm work is pushed: `632ae55`, `78f2cf9`, `c8967f9`, `4de07d4`, `279baa2`, `15fe7ec`, and `682737a`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
 
 ### Cold start
 
@@ -46,7 +46,7 @@ git log --oneline -3
 python3 scripts/check-docs.py
 ```
 
-Expected: the checker prints `checked 41 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If either differs, read the diff before writing anything; the user may have reviewed or committed part of the work.
+Expected: the checker prints `checked 45 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
 
 Do not assume the session directory is the repository. This session opened in `/home/unisjy/Documents/AI-Workflow`, which is a different, older directory. Every command in this file assumes the `cd` above.
 
@@ -58,12 +58,12 @@ Do not assume the session directory is the repository. This session opened in `/
 | --- | --- | --- | --- |
 | Docker | 14 | 14 | Complete |
 | Docker Compose | 1 | 1 | Complete |
-| Swarm | 1 | 3 | In progress; Stack is next |
+| Swarm | 3 | 3 | Complete |
 | Kubernetes | 0 | 7 | Not started |
 
 Every published document has a matching English transcript in `raw/docker/en/` with the same filename. The Arabic source is `raw/docker/docker-kubernetes-course.ar.txt` and is never linked from a published page.
 
-The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host.
+The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03.
 
 ### What already exists
 
@@ -85,36 +85,47 @@ The Docker track covers containers, architecture, installation, images, VSCode, 
 | Docker | `docker/14-image-registries.md` | Docker Hub, pushing, pulling, tags |
 | Compose | `docker-compose/01-docker-compose.md` | Multi-container app on one host |
 | Swarm | `swarm/01-docker-swarm.md` | Cluster, services, routing mesh, updates |
+| Swarm | `swarm/02-docker-stack.md` | Stack file, secrets, networks, deploy, limits |
+| Swarm | `swarm/03-portainer.md` | Stack install, UI tour, limits, track close |
 
 Every one of these has a transcript in `raw/docker/en/` with the same filename. Cross-link only to files in this table plus the hubs; a forward link to an unwritten chapter is a broken link.
 
+Swarm 01 is committed at `4de07d4`. Do not amend it; if review changes are requested, make a follow-up commit and update the matching transcript in the same commit.
+
 ---
 
-## 3. Committed: Swarm 01
+## 3. Committed: Stack and Portainer
 
-| File | State |
+| Commit | Contents |
 | --- | --- |
-| `swarm/01-docker-swarm.md` | Committed in `4de07d4`, 18 sections, about 4,300 words |
-| `raw/docker/en/01-docker-swarm.md` | Committed in `4de07d4`, full session transcript, 07:04:52 to 08:04:17 |
-| `swarm/README.md` | Committed: row 01 `Done`, row 02 `Next` |
-| `docker-compose/01-docker-compose.md` | Committed: `Next` now points to the Swarm document |
-| `AGENTS.md` | Committed: Swarm 1/3, next Stack; points here |
-| `HANDOFF.md` | Committed with this snapshot |
-| `docker/06-docker-engine-architecture.md` | Pre-existing table-alignment diff; not part of this work |
+| `15fe7ec` | Stack 02, its transcript, Swarm 01 `Next:`, hub rows, AGENTS |
+| `682737a` | Portainer 03 and its transcript |
 
-The document covers the multi-host problem, Swarm mode, manager and worker roles, quorum, `swarm init`, join tokens, `node ls`, services versus containers, `service create`, tasks, `service ps`, the ingress routing mesh, the visualizer, scaling, node failure and rebalance, rolling updates, the Ubuntu/PID 1 failure, and the difference between desired state and a stateful application.
+Everything is pushed through `682737a`. The Swarm hub reads 3/3, and the `Next:` lines point from Swarm 01 to Stack and from Stack to Portainer. `docker/06-docker-engine-architecture.md` still carries its pre-existing table-alignment diff and is not part of this work.
 
-Decisions already made in this document:
+The Stack document covers the move from imperative `docker service` commands to a file, what a stack is, the Stack/Compose difference, the AtSea sample, the four top-level keys, the three networks, Docker secrets, `external: true`, secret mounts and `target`, the `deploy` key, placement by label, the five services, secret creation, deployment, inspection, update and removal, and where Stack stops.
 
-- One `As taught` / `Current` pair: the instructor calls services stateful and containers stateless; the document separates that from Docker's use of "stateful" for an application that keeps data.
-- Two `> ⚠️ Verify:` notes: the firewall ports beyond 2377 (7946 TCP/UDP and 4789 UDP), and the visualizer's Docker-socket mount and sample status.
-- The manager count is aligned with Docker's recommendation: odd, normally 1, 3, 5, or 7, maximum recommended seven.
-- The claim that old containers remain stopped after an update is attributed to the instructor, not asserted as current behaviour.
-- The `--health-cmd` example is labelled as an example, not a command from the video.
+Stack decisions already made:
 
-The user said they will review later. Do not amend `4de07d4`; if review changes are requested, make a follow-up commit such as `Revise Docker Swarm note after review`, and update the matching transcript in the same commit. `HANDOFF.md` is process material, committed with this snapshot; keep updating it in the same turn as the next document.
+- One `As taught` / `Current` pair: the sample uses `version: "3.2"` and Stack expects the v3 schema; current Compose calls `version` obsolete, while Stack still accepts the v3 file.
+- One `> ⚠️ Verify:` note: Docker Swarm's maintenance status and feature-development pace.
+- The current `docker-stack.yml` was checked against the repository, not reconstructed from the ASR. The service, network, and secret names follow the repo spelling.
+- The sample's `postgres_password` is created from `certs/domain.key`. The document says plainly that this is a demo shortcut and shows a separate random password command as the correction.
+- The current sample adds `node.labels.pcidss == yes` to the payment gateway. The video names the label command but does not demonstrate it; the document tells the reader to add the label if the task stays `Pending`.
 
-Before any follow-up commit:
+The Portainer document covers the product, why the course installs it as a stack, the manifest and deploy command, the login, the sidebar and the AtSea tour, the add-container form, the CLI-versus-UI question, the limits, and the end of the track.
+
+Portainer decisions already made:
+
+- Two `As taught` / `Current` pairs: the 2022 manifest used untagged/pinned images and no setup token; the current `ce-lts` manifest uses `:lts`, and a new instance requires a 12-character admin password plus a setup token from the server logs.
+- One `> ⚠️ Verify:` note: the manifest URL, image tags, and required ports change between releases.
+- The UI tour is described from the video: stacks, containers, images, networks, volumes, secrets, inspect, stats, console, and the add-container form.
+- The socket mount is described once as root-equivalent access; the named volume is tied back to the node-local volume limit from Stack.
+- The document ends with a track summary and a pointer to Kubernetes, not with Kubernetes content. The closing minute of the transcript carries the instructor's transition.
+
+`HANDOFF.md` is process material and is committed separately, after the snapshot describes the clean tree. If review changes either chapter, update the matching transcript in the same follow-up commit; do not amend `15fe7ec` or `682737a`. Never include `docker/06-docker-engine-architecture.md` in a commit unless the user asks about that diff.
+
+Before a content commit:
 
 ```bash
 python3 scripts/check-docs.py
@@ -124,129 +135,42 @@ git diff --stat
 
 ---
 
-## 4. Next unit: Docker Stack
+## 4. Next unit: Kubernetes Introduction
 
 | Field | Value |
 | --- | --- |
-| Document | `swarm/02-docker-stack.md` |
-| Transcript | `raw/docker/en/02-docker-stack.md` |
-| Session | 08:04:17 to 08:27:15 |
-| Source lines | Approximately 6836 to 7172; use timestamps, not line numbers |
-
-Read the slice with the timestamp anchors, not fixed lines, because edits to the transcript shift the numbers:
-
-```bash
-cd /home/unisjy/Documents/DevOpsWorkflow
-grep -n '^\[08:04:1' raw/docker/docker-kubernetes-course.ar.txt
-grep -n '^\[08:27:1' raw/docker/docker-kubernetes-course.ar.txt
-sed -n '6836,7172p' raw/docker/docker-kubernetes-course.ar.txt
-```
-
-The chapter opens with the instructor saying Stack is the same Compose-style file plus a utility inside Docker; the first clear sentence is around 08:04:24. The Portainer hand-off begins around 08:27:16.
-
-### What the chapter covers
-
-Docker Stack is the declarative deployment unit for Swarm. It uses the same YAML shape as Compose, plus the `deploy` key and Swarm-only objects such as secrets. The instructor's summary is that Stack is a file plus a CLI utility that turns a service definition into the desired state Swarm already understands.
-
-The demo is the Docker Samples `atsea-sample-shop-app` repository, not a hand-built application. The current `docker-stack.yml` on `master` was checked while writing this handoff and has:
-
-| Item | Values |
-| --- | --- |
-| Top-level keys | `version: "3.2"`, `services`, `networks`, `secrets` |
-| Services | `reverse_proxy`, `database`, `appserver`, `visualizer`, `payment_gateway` |
-| Networks | `front-tier`, `back-tier`, `payment` (`payment` is explicitly `driver: overlay`, `driver_opts: encrypted: 'yes'`) |
-| Secrets | `postgres_password`, `staging_token`, `revprox_key`, `revprox_cert`, all `external: true` |
-| Placement | `database`, `appserver`, and `payment_gateway` on workers; `payment_gateway` also needs `node.labels.pcidss == yes`; `visualizer` on a manager |
-| Replicas | `appserver: 2`; the others default to one |
-| Ports | reverse proxy `80:80` and `443:443`; visualizer `8001:8080` |
-
-Treat that table as the current repository, not as proof of what the 2022 video shows. Compare it with the transcript; if the instructor's file differs, describe his version and record the difference. The ASR mangles the names badly, so use the repository spelling in the document.
-
-The chapter walks through:
-
-- The four top-level keys in the stack file: `version`, `networks`, `secrets`, and `services`.
-- `external: true` means the secret must already exist before deployment; without it, the stack creates the secret from a file. That is the difference between an object the stack owns and one it only references.
-- Secrets mounted at `/run/secrets/<name>` inside the container, not baked into the image. `payment_gateway` renames `staging_token` to `payment_token` with `target`.
-- The `deploy` key: `replicas`, `update_config`, `rollback_config`, `placement` constraints, labels, restart policy, and resource settings.
-- Placement by node label, and the fact that labels are added to nodes with `docker node update --label-add pcidss=yes`.
-- `docker stack deploy -c docker-stack.yml <stack-name>`.
-- `docker stack ls`, `docker stack services <stack>`, `docker stack ps <stack>`, and `docker stack rm <stack>`.
-- Stack does not build images. The images must already be available to the nodes, normally from a registry.
-- The closing warning: Swarm volumes are node-local and the image cache is per node, so a task moved to another node may have to pull the image again. These are reasons Swarm is a learning tool, not a full production platform.
-
-### Suggested document outline
-
-1. Why does Swarm need a file?
-2. What is a stack?
-3. What does the stack file look like?
-4. What do the top-level keys mean?
-5. What is a secret, and what does `external` change?
-6. How do the three networks split the application?
-7. What are the five services?
-8. How does the `deploy` key differ from Compose?
-9. How does placement by label work?
-10. How do I deploy the stack?
-11. How do I inspect what was created?
-12. How do I update and roll back a stack?
-13. How do I remove it?
-14. Where does Stack stop?
-
-### Verification and pitfalls
-
-- Check the actual `atsea-sample-shop-app` repository for the file, service names, network names, and secret names. The ASR says "ATSY" and mangles several service names. The checked values are in the table above; do not trust the transcript's spelling.
-- `docker stack deploy` requires Swarm mode. A single-node swarm is enough; a plain standalone engine is not.
-- `deploy` is ignored by `docker compose up`. It is the Stack/Swarm section of the file. Say this explicitly, because it is the usual confusion. Compose v2 does not reject the key; it just does not act on it.
-- The repository still uses `version: "3.2"`. Current Compose warns that `version` is obsolete, but a Stack file may still show it. Record the difference instead of silently deleting it, and do not "fix" the sample file.
-- `external: true` means the object must exist before deployment. For secrets that is `docker secret create`, not a line in the file. If the instructor creates them in the demo, transcribe the exact commands; if he does not, say that the file assumes they exist.
-- Do not claim Stack can build images. It cannot; it deploys existing images. `build` is not a Stack key.
-- `docker stack rm` removes the stack's services and networks. External secrets survive because the stack does not own them; named volumes are not deleted by the command. Verify the exact current behaviour before stating it as a rule.
-- Verify the current `docker stack` command set against Docker's docs. The subcommands are stable, but flags and output columns can drift.
-- The visualizer is the same sample used in Swarm 01. Keep the Docker-socket warning consistent with that document instead of repeating a weaker version.
-
-### Wiring after the document
-
-- `swarm/README.md`: row 02 `Done`, row 03 `Next`.
-- `swarm/01-docker-swarm.md`: add `**Next:** [Docker Stack](02-docker-stack.md)`.
-- `AGENTS.md`: Swarm 2/3, next `swarm/03-portainer.md` at 08:27:15.
-- This file: move Stack to completed, write the Portainer brief.
-
----
-
-## 5. Following unit: Portainer
-
-| Field | Value |
-| --- | --- |
-| Document | `swarm/03-portainer.md` |
-| Transcript | `raw/docker/en/03-portainer.md` |
-| Session | 08:27:15 to 08:36:37 |
-| Source lines | Approximately 7173 to 7292 |
+| Document | `kubernetes/01-kubernetes-introduction.md` |
+| Transcript | `raw/docker/en/01-kubernetes-introduction.md` |
+| Hub | `kubernetes/README.md` |
+| Session | 08:36:37 to 08:41:25 |
+| Source lines | Approximately 7293 to 7368 |
 
 ```bash
 cd /home/unisjy/Documents/DevOpsWorkflow
-grep -n '^\[08:27:1' raw/docker/docker-kubernetes-course.ar.txt
 grep -n '^\[08:36:3' raw/docker/docker-kubernetes-course.ar.txt
-sed -n '7173,7292p' raw/docker/docker-kubernetes-course.ar.txt
+grep -n '^\[08:41:2' raw/docker/docker-kubernetes-course.ar.txt
+sed -n '7293,7368p' raw/docker/docker-kubernetes-course.ar.txt
 ```
 
-The chapter is a short tour of Portainer, a web UI for Docker and Swarm. It installs Portainer as a stack, opens the UI on port 9443, logs in as admin, and shows the stack, containers, images, networks, volumes, secrets, and events. It can also create a container from the UI with the same options as `docker container run`.
+The session is the opening of the Kubernetes track and the second half of a transition that begins in the Portainer transcript. It finishes the service and replica idea from Swarm, then introduces Kubernetes as a CNCF project with a history behind it: Google Borg, the donation to the Cloud Native Computing Foundation, and the name's Greek root (helmsman or captain), which the instructor ties to containers on a ship.
 
-The instructor's position is that the UI is optional: the CLI is the thing to learn, and Portainer is a convenience for people who prefer a graphical view. The install command and the port are the parts most likely to be stale; verify them against Portainer's current documentation and record the difference.
+The teaching plan he states in this session is the map for the track: a high-level architecture, a small installation, the basic components, and a sample deployment. The last part of the slice starts the manager/worker comparison to Swarm, which continues into session 02 at 08:41:25. Read the slice boundary carefully: the manager-node explanation begins around 08:40:38 and the `API server` discussion is already in the next session.
 
 Points to settle while writing:
 
-- The exact image: the course uses `portainer/portainer-ce`; current docs recommend `portainer/portainer-ce:lts` or a pinned tag. Do not silently swap it; use the pair.
-- The exposed ports: the course uses `9443` for HTTPS. Current docs also mention `8000` for the optional edge agent and `9000` for legacy HTTP. Include only what the demo uses, plus a note if the default changed.
-- The volume: `/var/run/docker.sock` and a named volume for Portainer's data. State the security consequence of the socket mount once; do not repeat the visualizer warning verbatim.
-- Whether the demo deploys Portainer as a stack on the Swarm or as a standalone container. The transcript says stack; confirm from the commands.
-- The closing line of the chapter is the transition to Kubernetes, around 08:36:31. Do not carry Kubernetes content into this document.
+- Keep the Swarm comparison explicit and link `swarm/01-docker-swarm.md` and `swarm/02-docker-stack.md`; the instructor builds on both.
+- The history (Borg, CNCF, the name) is version-independent, but the claim "no cloud without Kubernetes" is his framing, not a fact. Attribute it.
+- Do not pre-write the architecture chapter. Session 01 states the plan; session 02 fills it in.
+- The session ends mid-comparison. Do not resolve it with content from the next slice; end the document where the chapter ends, or note that the comparison continues.
+- The Kubernetes hub is written but every row is `Planned`. The first document sets the pattern for the track.
 
-After Portainer, the Swarm track is complete and the course moves to Kubernetes. Update `swarm/README.md` row 03 to `Done`, mark the track complete in `AGENTS.md`, and add `**Next:** [Kubernetes Introduction](../kubernetes/01-kubernetes-introduction.md)` only after that file exists.
+After this document, session 02 (`kubernetes/02-kubernetes-high-level.md`) continues the architecture at 08:41:25.
 
 ---
 
-## 6. Kubernetes track
+## 5. Kubernetes track
 
-Seven documents, one per session. The hub is `kubernetes/README.md`; all rows are still `Planned`.
+Seven documents, one per session. The hub is `kubernetes/README.md`; all rows are still `Planned`. Update the hub row only when a document exists.
 
 | # | Title | Start | Approx. source lines | Anchor |
 | --- | --- | --- | --- | --- |
@@ -259,8 +183,6 @@ Seven documents, one per session. The hub is `kubernetes/README.md`; all rows ar
 | 07 | Jupyter on Kubernetes | 10:05:52 | 8618-end | `^\[10:05:5` |
 
 The full transcript ends at 10:18:39 with "see you in another video"; 10:18:41 is the chapter boundary in the course map, not a line in the transcript. Line numbers are approximate; the timestamps are the source of truth.
-
-The first session starts immediately after Portainer and introduces Kubernetes as the container orchestration platform, with the same service and desired-state vocabulary as Swarm. Do not assume the later sessions' content; read each slice before outlining it.
 
 Known from the source map, not from a full read:
 
@@ -282,7 +204,7 @@ sed -n '7293,7368p' raw/docker/docker-kubernetes-course.ar.txt
 
 ---
 
-## 7. Source map
+## 6. Source map
 
 | Unit | Start | End | Approx. lines |
 | --- | --- | --- | --- |
@@ -302,15 +224,15 @@ sed -n '6836,7172p' raw/docker/docker-kubernetes-course.ar.txt
 Or find the anchor first, which is safer:
 
 ```bash
-grep -n '^\[08:04:1' raw/docker/docker-kubernetes-course.ar.txt
 grep -n '^\[08:27:1' raw/docker/docker-kubernetes-course.ar.txt
+grep -n '^\[08:36:3' raw/docker/docker-kubernetes-course.ar.txt
 ```
 
 The English transcripts are in `raw/docker/en/`, one per published document. Transcription is finished; do not re-run it.
 
 ---
 
-## 8. Conventions and traps
+## 7. Conventions and traps
 
 - One document per session. Never batch-convert, and do not start the next document in the same turn.
 - English in the published tree. Arabic stays in `raw/`.
@@ -342,17 +264,17 @@ A session document is finished when all of these are true:
 The English transcript is a separate file in `raw/docker/en/`, same filename as the published document:
 
 ```markdown
-# English Transcript - Docker Stack
+# English Transcript - Portainer
 
-Session: 08:04:17 to 08:27:15
+Session: 08:27:15 to 08:36:37
 Source: machine transcription of Egyptian colloquial Arabic, translated to English.
-Note: `[unclear]` marks places where the transcription itself was unintelligible. Commands, host names, ports, and outputs spoken aloud were reconstructed from context and from Docker's documentation where the audio was ambiguous.
+Note: `[unclear]` marks places where the transcription itself was unintelligible. Commands, host names, ports, and outputs spoken aloud were reconstructed from context and from Portainer's documentation where the audio was ambiguous.
 
 ---
 
-**[08:04:24]** First sentence of the chapter.
+**[08:27:16]** First sentence of the chapter.
 
-**[08:04:36]** Next sentence.
+**[08:27:19]** Next sentence.
 ```
 
 - One timestamp per paragraph, `**[HH:MM:SS]**`, blank line between entries.
@@ -382,6 +304,7 @@ One logical unit per commit: the document, its transcript, the hub row, the prev
 | Latest session structure, Swarm vocabulary | `swarm/01-docker-swarm.md` |
 | Many `As taught` / `Current` pairs | `docker-compose/01-docker-compose.md` |
 | Long chapter with many sections | `docker/13-dockerfile-deep-dive.md` |
+| Tool-tour chapter | `swarm/03-portainer.md` |
 | VSCode chapter | `docker/08-docker-in-vscode.md` |
 | Networking chapter | `docker/10-networking.md` |
 | Hub table and statuses | `swarm/README.md` |
@@ -410,16 +333,17 @@ Demo specifics from the course:
 - Advertise address: `192.168.128.10`; management port `2377`.
 - Docker Hub account in the earlier demos: `a76` (`a76/pyflask`, `a76/ps-hadoop`).
 - The Compose demo is `nigelpoulton/counter-app`; the Stack demo is the Docker Samples atsea shop.
-- The course is from January 2022. Check every CLI claim against current Docker docs, and keep both versions when they differ.
+- The Portainer demo is the `atsea` stack from the previous chapter, viewed through the UI on port 9443.
+- The course is from January 2022. Check every CLI and product claim against current docs, and keep both versions when they differ.
 
 ---
 
-## 9. Resume checklist
+## 8. Resume checklist
 
 1. `cd /home/unisjy/Documents/DevOpsWorkflow`.
 2. Run `git status --short` and `git log --oneline -3`. Compare with section 3; if the tree changed, the user reviewed or committed something.
-3. Run `python3 scripts/check-docs.py`. It should print 41 files and no errors.
-4. Swarm 01 is committed at `4de07d4`; this handoff is committed with it. If the user requests review changes, make a follow-up commit; do not amend the existing one.
+3. Run `python3 scripts/check-docs.py`. It should print 45 files and no errors.
+4. The Swarm chapters are committed and pushed through `682737a`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
 5. Read the next slice from the Arabic transcript with the timestamp anchors in section 4. Read it twice: once for the argument, once for the commands and the corrections.
 6. Check the instructor's repository and current documentation for every command and version claim. Keep divergences as pairs; keep unknowns as verify notes.
 7. Write the document, then the English transcript. Do not batch two chapters.
@@ -431,15 +355,16 @@ If the user asks to continue in the same session, still finish the current docum
 
 ---
 
-## 10. Open items and risks
+## 9. Open items and risks
 
-- Swarm 01 is committed at `4de07d4` and awaits user review. If the review changes it, update the matching transcript and make a follow-up commit.
-- `HANDOFF.md` is committed with this snapshot. Keep it current in the same turn as each document.
+- Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
+- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after the Swarm track`.
+- The Swarm hub, both `Next:` lines, and `AGENTS.md` describe a complete Swarm track, so they are consistent with the committed documents.
 - `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- Nothing has been pushed since `1e2d4e8`; the branch is five commits ahead. The user has not asked for a push.
-- The visualizer and Portainer instructions are the most likely to be stale. Verify them against their current repositories and docs.
-- The Stack demo repository may have changed since the course. The current `docker-stack.yml` was checked on 2026-11-25; if the video's file differs, record the difference rather than inventing a version.
+- `origin/main` is up to date through `682737a`. Push again only when the user asks.
+- Portainer's manifest URL, image tags, setup token, and ports are the most likely to go stale. The document pins the current CE flow; re-check it before relying on the commands.
+- The Stack demo repository may have changed since the course. The current `docker-stack.yml` was checked on 2026-12-10; if the video's file differs, record the difference rather than inventing a version.
 - The Kubernetes sessions are the least understood part of the remaining work. Do not pre-write them from their titles. The first read of each slice decides the outline.
 - The transcript is machine-generated and contains `[unclear]` markers. Do not "smooth" a passage into a confident claim; either mark it or verify it.
 - The repository is `/home/unisjy/Documents/DevOpsWorkflow`. Writing in `/home/unisjy/Documents/AI-Workflow` would be the wrong tree; it is a separate, older project.
