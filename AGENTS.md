@@ -46,9 +46,9 @@ As of 2026-12-11.
 | Docker | 00:00:00 - 06:16:10 | 14 | 14 | Complete |
 | Docker Compose | 06:16:10 - 07:04:52 | 1 | 1 | Complete |
 | Swarm | 07:04:52 - 08:36:37 | 3 | 3 | Complete |
-| Kubernetes | 08:36:37 - 10:18:41 | 3 | 7 | `kubernetes/04-logical-components.md` at 09:07:56 (content from 09:07:05) |
+| Kubernetes | 08:36:37 - 10:18:41 | 4 | 7 | `kubernetes/05-sample-deployment.md` at 09:23:26 |
 
-Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, and `kubernetes/01` through `kubernetes/03`, each with a matching English transcript in `raw/docker/en/`.
+Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, and `kubernetes/01` through `kubernetes/04`, each with a matching English transcript in `raw/docker/en/`.
 
 History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the next chapter brief are in [HANDOFF.md](HANDOFF.md).
 
@@ -58,13 +58,12 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 - The Docker Compose track is complete: one document, `docker-compose/01-docker-compose.md`.
 - The Swarm track is complete: the cluster, the stack, and the Portainer session.
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
-- The Kubernetes track is underway: `kubernetes/01-kubernetes-introduction.md`, `kubernetes/02-kubernetes-high-level.md`, and `kubernetes/03-installing-minikube.md` are written; the architecture detail and the deployment follow.
+- The Kubernetes track is underway: `kubernetes/01-kubernetes-introduction.md` through `kubernetes/04-logical-components.md` are written; the sample deployment and the two tooling sessions follow.
 
 ### Remaining chapter map
 
 | Track | # | Title | Start |
 | --- | --- | --- | --- |
-| Kubernetes | 04 | Kubernetes Logical Components | 09:07:56 |
 | Kubernetes | 05 | Kubernetes Deployment | 09:23:26 |
 | Kubernetes | 06 | Kubernetes in VSCode | 10:01:21 |
 | Kubernetes | 07 | Jupyter on Kubernetes | 10:05:52 |

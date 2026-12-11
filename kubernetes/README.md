@@ -22,8 +22,8 @@ The final and largest part of the course: from the concept, through the architec
 | 01 | [Introduction to Kubernetes](01-kubernetes-introduction.md) | 08:36:37 | Done |
 | 02 | [High Level Architecture](02-kubernetes-high-level.md) | 08:41:25 | Done |
 | 03 | [Installing Minikube](03-installing-minikube.md) | 08:56:10 | Done |
-| 04 | Logical Architecture | 09:07:56 | Next |
-| 05 | Sample Deployment | 09:23:26 | Planned |
+| 04 | [Logical Architecture](04-logical-components.md) | 09:07:56 | Done |
+| 05 | Sample Deployment | 09:23:26 | Next |
 | 06 | Kubernetes in VSCode | 10:01:21 | Planned |
 | 07 | Jupyter in Containers | 10:05:52 | Planned |
 

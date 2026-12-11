@@ -16,7 +16,7 @@ tags:
 
 # Installing Minikube
 
-[Kubernetes track](README.md) · **Previous:** [High Level Architecture](02-kubernetes-high-level.md)
+[Kubernetes track](README.md) · **Previous:** [High Level Architecture](02-kubernetes-high-level.md) · **Next:** [Logical Architecture](04-logical-components.md)
 
 ## 1. What Does Minikube Install?
 
