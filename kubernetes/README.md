@@ -19,8 +19,8 @@ The final and largest part of the course: from the concept, through the architec
 
 | # | Session | Video | Status |
 | --- | --- | --- | --- |
-| 01 | Introduction to Kubernetes | 08:36:37 | Planned |
-| 02 | High Level Architecture | 08:41:25 | Planned |
+| 01 | [Introduction to Kubernetes](01-kubernetes-introduction.md) | 08:36:37 | Done |
+| 02 | High Level Architecture | 08:41:25 | Next |
 | 03 | Installing Minikube | 08:56:10 | Planned |
 | 04 | Logical Architecture | 09:07:56 | Planned |
 | 05 | Sample Deployment | 09:23:26 | Planned |

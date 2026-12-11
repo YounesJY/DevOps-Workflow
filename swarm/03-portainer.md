@@ -16,7 +16,7 @@ tags:
 
 # Portainer
 
-[Swarm track](README.md) · **Previous:** [Docker Stack](02-docker-stack.md)
+[Swarm track](README.md) · **Previous:** [Docker Stack](02-docker-stack.md) · **Next:** [Introduction to Kubernetes](../kubernetes/01-kubernetes-introduction.md)
 
 ## 1. What Is Portainer?
 
