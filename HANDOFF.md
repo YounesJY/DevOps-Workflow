@@ -30,12 +30,12 @@ Update this file at the end of every document, in the same turn as the hub and `
 | Date | 2026-12-11 |
 | Repository | `/home/unisjy/Documents/DevOpsWorkflow` (not the session's default directory; `cd` first) |
 | Branch | `main` |
-| Last content commit | `c6ae9e4 Add Minikube install note` |
-| Ahead of `origin/main` | 0 commits; `main` is pushed through `c6ae9e4` |
+| Last content commit | `5c8e54b Add Kubernetes logical components note` |
+| Ahead of `origin/main` | 0 commits; `main` is pushed through `5c8e54b` |
 | Working tree | Only the unrelated `docker/06` diff; see section 3 |
-| Checker | 51 files, 0 errors, 0 warnings |
+| Checker | 53 files, 0 errors, 0 warnings |
 
-The Swarm and Kubernetes 01-03 work is pushed through `c6ae9e4`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
+The Swarm and Kubernetes 01-04 work is pushed through `5c8e54b`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
 
 ### Cold start
 
@@ -46,7 +46,7 @@ git log --oneline -3
 python3 scripts/check-docs.py
 ```
 
-Expected: the checker prints `checked 51 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
+Expected: the checker prints `checked 53 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
 
 Do not assume the session directory is the repository. This session opened in `/home/unisjy/Documents/AI-Workflow`, which is a different, older directory. Every command in this file assumes the `cd` above.
 
@@ -59,11 +59,11 @@ Do not assume the session directory is the repository. This session opened in `/
 | Docker | 14 | 14 | Complete |
 | Docker Compose | 1 | 1 | Complete |
 | Swarm | 3 | 3 | Complete |
-| Kubernetes | 3 | 7 | In progress; Kubernetes 01, 02, and 03 are written |
+| Kubernetes | 4 | 7 | In progress; Kubernetes 01 through 04 are written |
 
 Every published document has a matching English transcript in `raw/docker/en/` with the same filename. The Arabic source is `raw/docker/docker-kubernetes-course.ar.txt` and is never linked from a published page.
 
-The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03. The Kubernetes track has the introduction in 01, the high-level architecture in 02, and the Minikube install in 03.
+The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03. The Kubernetes track has the introduction in 01, the high-level architecture in 02, the Minikube install in 03, and the logical object model in 04.
 
 ### What already exists
 
@@ -90,6 +90,7 @@ The Docker track covers containers, architecture, installation, images, VSCode, 
 | Kubernetes | `kubernetes/01-kubernetes-introduction.md` | Definition, history, name, Swarm comparison, track plan |
 | Kubernetes | `kubernetes/02-kubernetes-high-level.md` | Control plane, worker nodes, install options, runtimes |
 | Kubernetes | `kubernetes/03-installing-minikube.md` | Minikube install, drivers, cluster checks, dashboard |
+| Kubernetes | `kubernetes/04-logical-components.md` | Pods, Deployments, Services, Ingress, ConfigMaps, three goals |
 
 Every one of these has a transcript in `raw/docker/en/` with the same filename. Cross-link only to files in this table plus the hubs; a forward link to an unwritten chapter is a broken link.
 
@@ -203,6 +204,32 @@ Kubernetes 03 decisions already made:
 - The dashboard section states the security boundary: it is a local proxy with cluster access and must not be exposed publicly.
 - The document ends at the 09:06:59 transition. Session 04 opens at 09:07:05 with the three goals, even though the course map's marker is 09:07:56 and lands mid-sentence.
 
+### Committed: Kubernetes 04
+
+| File | State |
+| --- | --- |
+| `kubernetes/04-logical-components.md` | Committed at `5c8e54b`; 10 sections, about 2,800 words |
+| `raw/docker/en/04-logical-components.md` | Committed; 189 timestamped entries, 09:07:05 to 09:23:19 |
+| `kubernetes/03-installing-minikube.md` | Committed: `Next` points to Kubernetes 04 |
+| `kubernetes/README.md` | Committed: row 04 `Done`, row 05 `Next` |
+| `AGENTS.md` | Committed: Kubernetes 4/7, next K8s 05 |
+| `HANDOFF.md` | This snapshot, committed separately |
+| `docker/06-docker-engine-architecture.md` | Pre-existing table-alignment diff; not part of this work |
+
+The document covers the three promises, why the container cannot be the unit, the pod, the Deployment and ReplicaSet, the Service, Ingress, the ConfigMap, the abstraction stack, how the objects fit together, and the Swarm translation.
+
+Kubernetes 04 decisions already made:
+
+- Three `As taught` / `Current` pairs:
+  - A Deployment is called a group of pods; current Kubernetes adds the ReplicaSet between the Deployment and the pods.
+  - A Service is called nothing but a load balancer; it also provides a stable virtual IP, a DNS name, and a label selector, with layer-4 balancing.
+  - A ConfigMap change is said to propagate to the pods; environment variables need a pod restart, while mounted files are refreshed by the kubelet over time.
+- One `> ⚠️ Verify:` note: Ingress needs a controller, and ingress-nginx is retiring (best-effort maintenance until March 2026, then no releases or security fixes); the note points at the Gateway API for new designs.
+- The pod/container correction is prose, not a pair: the containers share the pod's network namespace, so the pod owns the address. The lecture's "container IP does not matter" is kept as the instructor's simplification.
+- The transcript between 09:14 and 09:22 is heavily garbled. Only the concepts were reconstructed; uncertain passages are marked `[unclear]` rather than smoothed into claims.
+- The document links to `swarm/01-docker-swarm.md` and `swarm/02-docker-stack.md` for the explicit Swarm comparison. It does not link forward to the unwritten session 05.
+- The document ends at the 09:22:23 turn to the sample deployment. Session 05 starts at 09:23:26.
+
 Before a content commit:
 
 ```bash
@@ -213,44 +240,45 @@ git diff --stat
 
 ---
 
-## 4. Next unit: Kubernetes Logical Components
+## 4. Next unit: Kubernetes Deployment
 
 | Field | Value |
 | --- | --- |
-| Document | `kubernetes/04-logical-components.md` |
-| Transcript | `raw/docker/en/04-logical-components.md` |
+| Document | `kubernetes/05-sample-deployment.md` |
+| Transcript | `raw/docker/en/05-sample-deployment.md` |
 | Hub | `kubernetes/README.md` |
-| Session | 09:07:05 to 09:23:26 (course map says 09:07:56; that marker lands mid-sentence) |
-| Source lines | Approximately 7761 to 7995 |
+| Session | 09:23:26 to 10:01:21 |
+| Source lines | Approximately 7996 to 8549 |
 
 ```bash
 cd /home/unisjy/Documents/DevOpsWorkflow
-grep -n '^\[09:07:5' raw/docker/docker-kubernetes-course.ar.txt
 grep -n '^\[09:23:2' raw/docker/docker-kubernetes-course.ar.txt
-sed -n '7761,7995p' raw/docker/docker-kubernetes-course.ar.txt
+grep -n '^\[10:01:2' raw/docker/docker-kubernetes-course.ar.txt
+sed -n '7996,8549p' raw/docker/docker-kubernetes-course.ar.txt
 ```
 
-This is the conceptual core of the track. The instructor names the three promises he keeps returning to (high availability, scalability, disaster recovery), then builds the object model on top of them: the pod as an abstraction over one or more containers, the Deployment as a group of pods, the ReplicaSet and rolling-update settings, the Service as the stable load-balanced front, Ingress above the Service, and the ConfigMap as configuration that can change without editing every pod.
+This is the hands-on deployment. The instructor follows the Kubernetes "Learn Kubernetes Basics" tutorial rather than inventing a demo: he creates a Deployment from the `kubernetes-bootcamp` sample image, inspects the Deployment, ReplicaSet, and pods, uses `kubectl proxy` to reach a pod, exposes the Deployment as a `NodePort` Service on port 8080, describes the Service, and explains the 30000-32767 port range. Later he scales the Deployment to four pods, shows the result in the dashboard, opens the resource YAML, and uses `kubectl scale`, `kubectl edit`, and configuration files instead of repeating imperative commands.
 
 Points to settle while writing:
 
-- The hook is the three goals. Every object that follows should be tied back to one of them: replicas serve availability and scalability, the Service and Ingress hide churn, the ConfigMap separates configuration from the image.
-- The instructor says the container is no longer the unit; the pod is. Make the pod/container distinction precise: containers in a pod share the network namespace and the pod's IP, which is why the pod is the addressable unit.
-- Define Deployment, ReplicaSet, Service, Ingress, and ConfigMap once, with the correct current names. The ASR mangles several of them; verify against the official concepts pages.
-- The Rolling Update comparison to Docker Swarm is explicit. Link `swarm/01-docker-swarm.md` and keep the parallel: update parallelism and replica count move from the service to the Deployment.
-- The Service is not just "a load balancer": it also gives a stable virtual IP and DNS name and selects pods by label. The instructor simplifies to the load-balancing role; keep the simplification attributed and add the stable-address part.
-- Ingress is L7 routing with rules and a controller, not a replacement for a Service. The lecture's nginx example is a gateway in front of Services.
-- The ConfigMap example rewrites the database host in one object instead of every pod. Show the idea, not a full manifest; session 05 does the commands.
-- Do not drift into the sample deployment. The session ends at 09:23:26 where session 05 begins.
-- The transcript is heavily garbled between 09:14 and 09:22; reconstruct only the concepts and label uncertain names.
+- The sample image in the 2022 tutorial is `gcr.io/google-samples/kubernetes-bootcamp:v1`. The Google Container Registry is frozen; current tutorials use `registry.k8s.io` or a mirrored image. Verify the pullable name and present the lecture's name as `As taught`, with the current one beside it.
+- `kubectl create deployment` is imperative. The session later argues for YAML and `kubectl apply`; keep that arc rather than treating the first command as the recommended workflow.
+- `kubectl proxy` is a local, unauthenticated tunnel with cluster access. Run it on localhost, never expose it, and explain why the API path includes the namespace and pod name.
+- `kubectl expose` creates a Service from the Deployment's selector. Spell out that `--port` is the Service port, `--target-port` is the container port, and `--type=NodePort` allocates from the node-port range.
+- The NodePort is reached through the node IP. On Minikube the practical command is `minikube service <name>`, which opens the tunnel; the raw node IP and port may not be routable from the host.
+- The scale-up to four pods and the dashboard's ReplicaSet view are the payoff for session 04's object model. Tie each view back to the Deployment/ReplicaSet/pod chain.
+- `kubectl edit` opens a live object; the saved change is reconciled by the controller. Show it as a teaching tool, not as the normal GitOps path.
+- The dashboard's "edit resource" YAML includes fields the user never wrote, because the API server fills defaults. Say that plainly so the file does not look like homework.
+- Do not drift into the VSCode session. The session ends at 10:01:21; session 06 opens there.
+- The ASR in this slice is heavily garbled, especially around commands and ports. Verify every command against the official tutorial and the Minikube docs before publishing.
 
-After this document, session 05 (`kubernetes/05-sample-deployment.md`) applies these objects to a real deployment at 09:23:26.
+After this document, session 06 (`kubernetes/06-kubernetes-in-vscode.md`) tours the Kubernetes extension at 10:01:21.
 
 ---
 
 ## 5. Kubernetes track
 
-Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-03 are `Done`, row 04 is `Next`, and the rest are `Planned`. Update the hub row only when a document exists.
+Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-04 are `Done`, row 05 is `Next`, and the rest are `Planned`. Update the hub row only when a document exists.
 
 | # | Title | Start | Approx. source lines | Anchor |
 | --- | --- | --- | --- | --- |
@@ -264,7 +292,7 @@ Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-03 
 
 The full transcript ends at 10:18:39 with "see you in another video"; 10:18:41 is the chapter boundary in the course map, not a line in the transcript. Line numbers are approximate; the timestamps are the source of truth.
 
-The course-map start for 04 (09:07:56) is a chapter marker that lands mid-sentence. The instructor actually begins the logical architecture at 09:07:05, naming high availability, scalability, and disaster recovery. Document 03 ends at 09:06:59, and 04 opens at 09:07:05. Keep the hub's map time, but follow the content boundary when transcribing. If a later read shows a cleaner boundary, adjust both documents together.
+The course-map start for 04 (09:07:56) is a chapter marker that lands mid-sentence. The instructor actually begins the logical architecture at 09:07:05, naming high availability, scalability, and disaster recovery. Document 03 ends at 09:06:59, and 04 opens at 09:07:05; 04 ends at the 09:22:23 turn to the sample deployment, and 05 opens at 09:23:26. Keep the hub's map time, but follow the content boundary when transcribing. If a later read shows a cleaner boundary, adjust both documents together.
 
 Known from the source map, not from a full read:
 
@@ -424,8 +452,8 @@ Demo specifics from the course:
 
 1. `cd /home/unisjy/Documents/DevOpsWorkflow`.
 2. Run `git status --short` and `git log --oneline -3`. Compare with section 3; if the tree changed, the user reviewed or committed something.
-3. Run `python3 scripts/check-docs.py`. It should print 51 files and no errors.
-4. The Swarm chapters and Kubernetes 01-03 are committed and pushed through `c6ae9e4`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
+3. Run `python3 scripts/check-docs.py`. It should print 53 files and no errors.
+4. The Swarm chapters and Kubernetes 01-04 are committed and pushed through `5c8e54b`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
 5. Read the next slice from the Arabic transcript with the timestamp anchors in section 4. Read it twice: once for the argument, once for the commands and the corrections.
 6. Check the instructor's repository and current documentation for every command and version claim. Keep divergences as pairs; keep unknowns as verify notes.
 7. Write the document, then the English transcript. Do not batch two chapters.
@@ -440,13 +468,14 @@ If the user asks to continue in the same session, still finish the current docum
 ## 9. Open items and risks
 
 - Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
-- Kubernetes 01 is committed (`9e7e402`), Kubernetes 02 is committed (`3cc2387`), and Kubernetes 03 is committed (`c6ae9e4`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
-- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Kubernetes 03`.
-- The Swarm hub and the Kubernetes hub through 03 are consistent with the documents; the hub points from 03 to 04.
+- Kubernetes 01 is committed (`9e7e402`), Kubernetes 02 is committed (`3cc2387`), Kubernetes 03 is committed (`c6ae9e4`), and Kubernetes 04 is committed (`5c8e54b`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
+- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Kubernetes 04`.
+- The Swarm hub and the Kubernetes hub through 04 are consistent with the documents; the hub points from 04 to 05.
 - `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- `origin/main` is up to date through `c6ae9e4`. Push again only when the user asks.
-- The 03/04 boundary decision (03 ends at 09:06:59, 04 starts at 09:07:05) is written in section 4 and must be applied when 04 is outlined.
+- `origin/main` is up to date through `5c8e54b`. Push again only when the user asks.
+- The 04/05 boundary (04 ends at 09:22:23, 05 starts at 09:23:26) is written in section 4 and must be applied when 05 is outlined.
+- The ingress-nginx retirement note in Kubernetes 04 is time-sensitive. It was checked on 2026-12-11 against the project README: best-effort maintenance until March 2026, then no releases or security fixes. Re-check before relying on the controller recommendation.
 - Portainer's manifest URL, image tags, setup token, and ports are the most likely to go stale. The document pins the current CE flow; re-check it before relying on the commands.
 - The Stack demo repository may have changed since the course. The current `docker-stack.yml` was checked on 2026-12-10; if the video's file differs, record the difference rather than inventing a version.
 - The Kubernetes sessions are the least understood part of the remaining work. Do not pre-write them from their titles. The first read of each slice decides the outline.
