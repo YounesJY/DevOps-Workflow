@@ -20,7 +20,7 @@ tags:
 
 # Logical Architecture
 
-[Kubernetes track](README.md) · **Previous:** [Installing Minikube](03-installing-minikube.md)
+[Kubernetes track](README.md) · **Previous:** [Installing Minikube](03-installing-minikube.md) · **Next:** [Sample Deployment](05-sample-deployment.md)
 
 ## 1. What Are the Three Promises?
 
