@@ -19,7 +19,7 @@ tags:
 
 # Sample Deployment
 
-[Kubernetes track](README.md) · **Previous:** [Logical Architecture](04-logical-components.md)
+[Kubernetes track](README.md) · **Previous:** [Logical Architecture](04-logical-components.md) · **Next:** [Kubernetes in VSCode](06-kubernetes-in-vscode.md)
 
 ## 1. What Are We Deploying?
 

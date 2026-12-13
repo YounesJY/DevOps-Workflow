@@ -24,8 +24,8 @@ The final and largest part of the course: from the concept, through the architec
 | 03 | [Installing Minikube](03-installing-minikube.md) | 08:56:10 | Done |
 | 04 | [Logical Architecture](04-logical-components.md) | 09:07:56 | Done |
 | 05 | [Sample Deployment](05-sample-deployment.md) | 09:23:26 | Done |
-| 06 | Kubernetes in VSCode | 10:01:21 | Next |
-| 07 | Jupyter in Containers | 10:05:52 | Planned |
+| 06 | [Kubernetes in VSCode](06-kubernetes-in-vscode.md) | 10:01:21 | Done |
+| 07 | Jupyter in Containers | 10:05:52 | Next |
 
 ## Prerequisites
 
