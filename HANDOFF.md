@@ -27,15 +27,15 @@ Update this file at the end of every document, in the same turn as the hub and `
 
 | Item | Value |
 | --- | --- |
-| Date | 2026-12-12 |
+| Date | 2026-12-13 |
 | Repository | `/home/unisjy/Documents/DevOpsWorkflow` (not the session's default directory; `cd` first) |
 | Branch | `main` |
-| Last content commit | `396798b Add sample deployment note` |
-| Ahead of `origin/main` | 0 commits; `main` is pushed through `396798b` |
+| Last content commit | `3e72656 Add Kubernetes VSCode note` |
+| Ahead of `origin/main` | 0 commits; `main` is pushed through `3e72656` |
 | Working tree | Only the unrelated `docker/06` diff; see section 3 |
-| Checker | 55 files, 0 errors, 0 warnings |
+| Checker | 57 files, 0 errors, 0 warnings |
 
-The Swarm and Kubernetes 01-05 work is pushed through `396798b`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
+The Swarm and Kubernetes 01-06 work is pushed through `3e72656`. Do not push again until there is something new. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
 
 ### Cold start
 
@@ -46,7 +46,7 @@ git log --oneline -3
 python3 scripts/check-docs.py
 ```
 
-Expected: the checker prints `checked 55 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
+Expected: the checker prints `checked 57 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
 
 Do not assume the session directory is the repository. This session opened in `/home/unisjy/Documents/AI-Workflow`, which is a different, older directory. Every command in this file assumes the `cd` above.
 
@@ -59,11 +59,11 @@ Do not assume the session directory is the repository. This session opened in `/
 | Docker | 14 | 14 | Complete |
 | Docker Compose | 1 | 1 | Complete |
 | Swarm | 3 | 3 | Complete |
-| Kubernetes | 5 | 7 | In progress; Kubernetes 01 through 05 are written |
+| Kubernetes | 6 | 7 | In progress; Kubernetes 01 through 06 are written |
 
 Every published document has a matching English transcript in `raw/docker/en/` with the same filename. The Arabic source is `raw/docker/docker-kubernetes-course.ar.txt` and is never linked from a published page.
 
-The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03. The Kubernetes track has the introduction in 01, the high-level architecture in 02, the Minikube install in 03, the logical object model in 04, and the sample deployment in 05.
+The Docker track covers containers, architecture, installation, images, VSCode, networking, storage, containerizing an application, Dockerfile internals, and registries. The Compose track is one long document covering services, YAML, the counter app, networking, volumes, and the limits of a single host. The Swarm track covers the cluster and services in 01, the declarative stack in 02, and the Portainer UI in 03. The Kubernetes track has the introduction in 01, the high-level architecture in 02, the Minikube install in 03, the logical object model in 04, the sample deployment in 05, and the VSCode extension in 06. The final session is Jupyter in containers.
 
 ### What already exists
 
@@ -92,6 +92,7 @@ The Docker track covers containers, architecture, installation, images, VSCode, 
 | Kubernetes | `kubernetes/03-installing-minikube.md` | Minikube install, drivers, cluster checks, dashboard |
 | Kubernetes | `kubernetes/04-logical-components.md` | Pods, Deployments, Services, Ingress, ConfigMaps, three goals |
 | Kubernetes | `kubernetes/05-sample-deployment.md` | Sample app, NodePort, scaling, rolling update, YAML |
+| Kubernetes | `kubernetes/06-kubernetes-in-vscode.md` | Extension sidebar, limits, course wrap-up |
 
 Every one of these has a transcript in `raw/docker/en/` with the same filename. Cross-link only to files in this table plus the hubs; a forward link to an unwritten chapter is a broken link.
 
@@ -256,6 +257,29 @@ Kubernetes 05 decisions already made:
 - The dashboard edit is described as a teaching tool, not a production workflow; `kubectl get -o yaml` is the cleaner way to bootstrap a manifest.
 - The 05/06 boundary was moved from the course-map 10:01:21 to the actual VSCode turn at 10:00:22. The map marker lands mid-sentence inside the VSCode sidebar tour. The hub keeps the map time.
 
+### Committed: Kubernetes 06
+
+| File | State |
+| --- | --- |
+| `kubernetes/06-kubernetes-in-vscode.md` | Committed at `3e72656`; 6 sections, about 1,300 words |
+| `raw/docker/en/06-kubernetes-in-vscode.md` | Committed; 85 timestamped entries, 10:00:22 to 10:05:51 |
+| `kubernetes/05-sample-deployment.md` | Committed: `Next` points to Kubernetes 06 |
+| `kubernetes/README.md` | Committed: row 06 `Done`, row 07 `Next` |
+| `AGENTS.md` | Committed: Kubernetes 6/7, next K8s 07 |
+| `HANDOFF.md` | This snapshot, committed separately |
+| `docker/06-docker-engine-architecture.md` | Pre-existing table-alignment diff; not part of this work |
+
+The document covers what the extension is, how it connects through kubeconfig, what the sidebar shows, what actions it exposes, its limits, and the instructor's closing advice for the Kubernetes basics section.
+
+Kubernetes 06 decisions already made:
+
+- One `As taught` / `Current` pair: the instructor calls it "Visual Studio Kubernetes" and treats it as a small viewer; the extension is `ms-kubernetes-tools.vscode-kubernetes-tools` for Visual Studio Code, and current versions add logs, exec, port forwarding, apply, and diff.
+- One `> ⚠️ Verify:` note: the sidebar layout and available actions change between releases; the 2022 layout is not frozen.
+- The extension ID, dependency on `kubectl`, kubeconfig behaviour, and current feature list were checked against the extension's README.
+- The course wrap-up is kept as the instructor's opinion: the core object list, the 80% container estimate, and the Kubernetes-at-scale claim. The document attributes them instead of turning them into specifications.
+- The session starts at 10:00:22, not the map's 10:01:21; the marker lands inside the sidebar tour. The 06/07 boundary is the Jupyter turn at 10:05:52.
+- The final session is titled "Jupyter in Containers" and the planned file is `kubernetes/07-jupyter-in-containers.md`. The slice is Docker/Jupyter, with no Kubernetes commands; the earlier "Jupyter on Kubernetes" title was wrong.
+
 Before a content commit:
 
 ```bash
@@ -266,44 +290,44 @@ git diff --stat
 
 ---
 
-## 4. Next unit: Kubernetes in VSCode
+## 4. Next unit: Jupyter in Containers
 
 | Field | Value |
 | --- | --- |
-| Document | `kubernetes/06-kubernetes-in-vscode.md` |
-| Transcript | `raw/docker/en/06-kubernetes-in-vscode.md` |
+| Document | `kubernetes/07-jupyter-in-containers.md` |
+| Transcript | `raw/docker/en/07-jupyter-in-containers.md` |
 | Hub | `kubernetes/README.md` |
-| Session | 10:00:22 to 10:05:52 (course map says 10:01:21; that marker lands inside the sidebar tour) |
-| Source lines | Approximately 8531 to 8617 |
+| Session | 10:05:52 to 10:18:41 |
+| Source lines | Approximately 8618 to 8794 |
 
 ```bash
 cd /home/unisjy/Documents/DevOpsWorkflow
-grep -n '^\[10:00:2' raw/docker/docker-kubernetes-course.ar.txt
 grep -n '^\[10:05:5' raw/docker/docker-kubernetes-course.ar.txt
-sed -n '8531,8617p' raw/docker/docker-kubernetes-course.ar.txt
+grep -n '^\[10:18:3' raw/docker/docker-kubernetes-course.ar.txt
+sed -n '8618,8794p' raw/docker/docker-kubernetes-course.ar.txt
 ```
 
-This is a short tooling session, then the close of the Kubernetes basics section. The instructor opens the Kubernetes extension in VSCode and tours the sidebar: the `minikube` cluster, its namespaces, the single `minikube` node, and the pods inside the namespace. He is honest that the extension cannot do much of the operational work, but says it is useful for reading and editing configuration files without leaving the editor.
-
-After the tour he closes the section with advice: know pods, ReplicaSets, Deployments, Services, Ingress, updates, and persistent volumes; the rest is specialization. He argues that container fundamentals are the durable part of DevOps work, and that Kubernetes is the orchestration layer you will meet when a company runs containers. The last lines introduce Jupyter as the next topic.
+This is the final session and the only one in the Kubernetes track that does not use Kubernetes. The instructor works with the official Jupyter Docker images: the image hierarchy from `base-notebook` through `minimal-notebook`, `scipy-notebook`, the R and TensorFlow variants, and `datascience-notebook`; the Docker Stacks documentation; port 8888; the `jovyan` user; and a bind mount to `/home/jovyan/work` so notebooks survive the container. He runs Jupyter Lab from the image and argues that containers remove the install/version work that makes data tooling painful.
 
 Points to settle while writing:
 
-- Identify the extension precisely. The common one is `ms-kubernetes-tools.vscode-kubernetes-tools`; check the marketplace listing and do not describe features the instructor never shows.
-- The sidebar views may differ by extension version. Describe what the video shows (cluster, namespaces, node, pods) and add a `> ⚠️ Verify:` note rather than freezing a menu layout.
-- The extension reads the same kubeconfig as `kubectl`. Say that explicitly; it is not a separate cluster connection.
-- The instructor says he cannot do much with it. Keep that limitation; do not turn a short tour into a full IDE tutorial.
-- The closing advice is opinion, not a specification. Attribute it ("the instructor argues") and keep the factual parts: the object list and the container-first framing.
-- The section ends by introducing Jupyter at 10:05:52. Do not start the Jupyter document here.
-- The ASR is clearer in this slice but still drops words. Reconstruct only the visible UI and the explicit claims.
+- Title it **Jupyter in Containers**, matching the hub and the actual content. The slice contains no `kubectl`, no pod, and no Minikube command. Do not force it into Kubernetes because the track is named after it.
+- The image names and tags are the version-sensitive part. Check `jupyter/base-notebook`, `jupyter/minimal-notebook`, `jupyter/scipy-notebook`, `jupyter/r-notebook`, `jupyter/tensorflow-notebook`, and `jupyter/datascience-notebook` against the current Docker Stacks docs; present the lecture's list as `As taught` if any name has moved.
+- Show the run command with an explicit port mapping and mount: `docker run -p 8888:8888 -v "$HOME/work:/home/jovyan/work" jupyter/...`. Verify the current token/login flow, because recent images print a tokenized URL and may require a token or password.
+- The mount is the durability lesson: without it, the notebook lives in the container's writable layer and dies with `docker rm`. Tie it back to `docker/11-storage.md`.
+- `jupyter lab` versus the older notebook interface is worth one sentence; the instructor opens Lab. Do not describe both in depth.
+- The auto-save and file-browser behaviour are demo details, not guarantees; keep them short.
+- The closing advice is the instructor's opinion: concepts over tools, containers everywhere, and the "know where to look it up" rule. Attribute it.
+- The transcript ends at 10:18:39 with "see you in another video"; 10:18:41 is the chapter boundary. This is the course's last document, so the closing section should close the whole track, not open another one.
+- The ASR in this slice is garbled around image names and the lab URL. Verify before publishing.
 
-After this document, session 07 (`kubernetes/07-jupyter-on-kubernetes.md`) starts at 10:05:52 and runs to the end of the course.
+After this document the course is complete: 25 session documents plus the hubs, and the track statuses switch to `Complete`.
 
 ---
 
 ## 5. Kubernetes track
 
-Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-05 are `Done`, row 06 is `Next`, and row 07 is `Planned`. Update the hub row only when a document exists.
+Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-06 are `Done`, and row 07 is `Next`. Update the hub row only when a document exists.
 
 | # | Title | Start | Approx. source lines | Anchor |
 | --- | --- | --- | --- | --- |
@@ -313,7 +337,7 @@ Seven documents, one per session. The hub is `kubernetes/README.md`; rows 01-05 
 | 04 | Kubernetes Logical Components | 09:07:56 | 7761-7995 | `^\[09:07:5` |
 | 05 | Kubernetes Deployment | 09:23:26 | 7996-8549 | `^\[09:23:2` |
 | 06 | Kubernetes in VSCode | 10:01:21 | 8550-8617 | `^\[10:01:2` |
-| 07 | Jupyter on Kubernetes | 10:05:52 | 8618-end | `^\[10:05:5` |
+| 07 | Jupyter in Containers | 10:05:52 | 8618-end | `^\[10:05:5` |
 
 The full transcript ends at 10:18:39 with "see you in another video"; 10:18:41 is the chapter boundary in the course map, not a line in the transcript. Line numbers are approximate; the timestamps are the source of truth.
 
@@ -325,7 +349,7 @@ Known from the source map, not from a full read:
 - Minikube is the local cluster. Its drivers and install steps are the most version-sensitive part of the whole course; expect `As taught` / `Current` pairs for the driver and the `minikube start` flags.
 - The deployment session is the longest (about 550 source lines). It is likely where `kubectl`, Deployments, Services, and scaling are demonstrated. Read it twice before outlining; it will probably need more sections than the others.
 - "Kubernetes in VSCode" is the counterpart of `docker/08-docker-in-vscode.md`. Use that document's structure and verify the extension name and publisher.
-- "Jupyter on Kubernetes" is the last session and may depend on the instructor's own manifests. Check `github.com/ahmedsami76/AraBigData` before reconstructing anything.
+- "Jupyter in Containers" is the last session. It works from the official Jupyter Docker images rather than the instructor's manifests; the slice has no Kubernetes commands. Check the Docker Stacks docs for the current image names and login flow.
 - The instructor's repo is the first place to check for manifests, YAML, and commands; Docker's and Kubernetes' official docs are the second. Never reconstruct a manifest from the audio alone without labelling it.
 
 Slicing commands:
@@ -477,8 +501,8 @@ Demo specifics from the course:
 
 1. `cd /home/unisjy/Documents/DevOpsWorkflow`.
 2. Run `git status --short` and `git log --oneline -3`. Compare with section 3; if the tree changed, the user reviewed or committed something.
-3. Run `python3 scripts/check-docs.py`. It should print 55 files and no errors.
-4. The Swarm chapters and Kubernetes 01-05 are committed and pushed through `396798b`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
+3. Run `python3 scripts/check-docs.py`. It should print 57 files and no errors.
+4. The Swarm chapters and Kubernetes 01-06 are committed and pushed through `3e72656`. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
 5. Read the next slice from the Arabic transcript with the timestamp anchors in section 4. Read it twice: once for the argument, once for the commands and the corrections.
 6. Check the instructor's repository and current documentation for every command and version claim. Keep divergences as pairs; keep unknowns as verify notes.
 7. Write the document, then the English transcript. Do not batch two chapters.
@@ -493,13 +517,14 @@ If the user asks to continue in the same session, still finish the current docum
 ## 9. Open items and risks
 
 - Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
-- Kubernetes 01 is committed (`9e7e402`), Kubernetes 02 is committed (`3cc2387`), Kubernetes 03 is committed (`c6ae9e4`), Kubernetes 04 is committed (`5c8e54b`), and Kubernetes 05 is committed (`396798b`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
-- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Kubernetes 05`.
-- The Swarm hub and the Kubernetes hub through 05 are consistent with the documents; the hub points from 05 to 06.
+- Kubernetes 01 is committed (`9e7e402`), Kubernetes 02 is committed (`3cc2387`), Kubernetes 03 is committed (`c6ae9e4`), Kubernetes 04 is committed (`5c8e54b`), Kubernetes 05 is committed (`396798b`), and Kubernetes 06 is committed (`3e72656`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
+- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Kubernetes 06`.
+- The Swarm hub and the Kubernetes hub through 06 are consistent with the documents; the hub points from 06 to 07.
 - `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- `origin/main` is up to date through `396798b`. Push again only when the user asks.
-- The 05/06 boundary (05 ends at 10:00:19, 06 starts at 10:00:22) is written in section 4 and must be applied when 06 is outlined. The course map's 10:01:21 marker is inside the VSCode sidebar tour.
+- `origin/main` is up to date through `3e72656`. Push again only when the user asks.
+- The 05/06 boundary (05 ends at 10:00:19, 06 starts at 10:00:22) is written in section 4 and applied in the 06 document. The 06/07 boundary is the Jupyter turn at 10:05:52; the course map's 10:01:21 marker for 06 lands inside the VSCode sidebar tour.
+- The final session is titled **Jupyter in Containers**, not "Jupyter on Kubernetes". The slice is Docker/Jupyter with no Kubernetes commands, so the document and transcript filenames use the container title.
 - The sample-deployment image is the most likely command to go stale. The `gcr.io` v1 image was checked on 2026-12-12 and still resolves; the v2 tag returns 404, and the current update path is `docker.io/jocatalin/kubernetes-bootcamp:v2`. Re-check both before relying on the commands.
 - The ingress-nginx retirement note in Kubernetes 04 is time-sensitive. It was checked on 2026-12-11 against the project README: best-effort maintenance until March 2026, then no releases or security fixes. Re-check before relying on the controller recommendation.
 - Portainer's manifest URL, image tags, setup token, and ports are the most likely to go stale. The document pins the current CE flow; re-check it before relying on the commands.

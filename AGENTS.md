@@ -46,7 +46,7 @@ As of 2026-12-13.
 | Docker | 00:00:00 - 06:16:10 | 14 | 14 | Complete |
 | Docker Compose | 06:16:10 - 07:04:52 | 1 | 1 | Complete |
 | Swarm | 07:04:52 - 08:36:37 | 3 | 3 | Complete |
-| Kubernetes | 08:36:37 - 10:18:41 | 6 | 7 | `kubernetes/07-jupyter-on-kubernetes.md` at 10:05:52 |
+| Kubernetes | 08:36:37 - 10:18:41 | 6 | 7 | `kubernetes/07-jupyter-in-containers.md` at 10:05:52 |
 
 Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, and `kubernetes/01` through `kubernetes/06`, each with a matching English transcript in `raw/docker/en/`.
 
@@ -64,7 +64,7 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 
 | Track | # | Title | Start |
 | --- | --- | --- | --- |
-| Kubernetes | 07 | Jupyter on Kubernetes | 10:05:52 |
+| Kubernetes | 07 | Jupyter in Containers | 10:05:52 |
 
 The full transcript ends at 10:18:41.
 
