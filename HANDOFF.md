@@ -543,11 +543,11 @@ The one-document-per-turn rule still applies to review: finish one document's wi
 
 - Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
 - Kubernetes 01 is committed (`9e7e402`), 02 (`3cc2387`), 03 (`c6ae9e4`), 04 (`5c8e54b`), 05 (`396798b`), 06 (`3e72656`), and 07 (`ec3e000`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
-- `HANDOFF.md` is modified and uncommitted after the snapshot update. Commit it as process material with a message such as `Update session handoff after Jupyter`.
+- `HANDOFF.md` is committed as process material, separately from the session documents. The previous handoff commit is `f473209`; the README update and this snapshot are committed on top.
 - The Swarm hub and the Kubernetes hub are consistent with the documents. The Kubernetes hub has all seven rows linked and `Done`; row 07 has no forward link.
 - `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- `origin/main` is up to date through `ec3e000`. Push again only when the user asks.
+- `origin/main` is up to date; the last content commit is `ec3e000`, and the README and handoff follow-up commits sit on top. Push again only when the user asks.
 - The 05/06 boundary (05 ends at 10:00:19, 06 starts at 10:00:22) and the 06/07 boundary (06 ends at 10:05:51, 07 starts at 10:05:53) are recorded in section 5 and applied in the documents. The course map's 10:01:21 marker for 06 lands inside the VSCode sidebar tour.
 - The final session is titled **Jupyter in Containers**, not "Jupyter on Kubernetes". The slice is Docker/Jupyter with no Kubernetes commands, so the document and transcript filenames use the container title.
 - The Jupyter images are the newest time-sensitive claim: new images are published only to Quay.io, and tags are rebuilt weekly. The document was checked on 2026-12-13; re-check the registry and login flow before relying on the commands.

@@ -105,7 +105,7 @@ A prompt pasted into chat is gone when the session ends, invisible to the next p
 | --- | --- | --- |
 | Chat prompt | One-off tasks, experiments | Disappears, cannot be reviewed |
 | `PLAYBOOK.md` in the repo | The full method, shareable, versioned, readable by a person | The agent has to be told to read it |
-| OpenCode skill | Auto-loaded when the task matches, works in any repo | Hidden from a human reader, needs a maintainer |
+| [OpenCode skill](.opencode/skills/course-to-notes/SKILL.md) | Auto-loaded when the task matches, works in any repo | Hidden from a human reader, needs a maintainer |
 | `AGENTS.md` or `CONTRIBUTING.md` | Repo-specific deviations from the method | Not a method by itself |
 
 The combination that works: **this file is the canonical method**, a short skill points the agent at it, and the bootstrap prompt in section 1 is what you paste when starting somewhere new. If the method changes, change this file. Do not fork a second copy into each repo.
