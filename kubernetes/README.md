@@ -11,7 +11,7 @@ tags:
 
 # Kubernetes Track
 
-The final and largest part of the course: from the concept, through the architecture, to a working deployment on Minikube.
+The final and largest part of the course: from the concept, through the architecture, to a working deployment on Minikube. All seven sessions are written.
 
 **Source:** chapters 08:36:37 to 10:18:41.
 
@@ -25,7 +25,7 @@ The final and largest part of the course: from the concept, through the architec
 | 04 | [Logical Architecture](04-logical-components.md) | 09:07:56 | Done |
 | 05 | [Sample Deployment](05-sample-deployment.md) | 09:23:26 | Done |
 | 06 | [Kubernetes in VSCode](06-kubernetes-in-vscode.md) | 10:01:21 | Done |
-| 07 | Jupyter in Containers | 10:05:52 | Next |
+| 07 | [Jupyter in Containers](07-jupyter-in-containers.md) | 10:05:52 | Done |
 
 ## Prerequisites
 

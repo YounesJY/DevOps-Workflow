@@ -16,7 +16,7 @@ tags:
 
 # Kubernetes in VSCode
 
-[Kubernetes track](README.md) · **Previous:** [Sample Deployment](05-sample-deployment.md)
+[Kubernetes track](README.md) · **Previous:** [Sample Deployment](05-sample-deployment.md) · **Next:** [Jupyter in Containers](07-jupyter-in-containers.md)
 
 ## 1. What Is the VSCode Kubernetes Extension?
 
