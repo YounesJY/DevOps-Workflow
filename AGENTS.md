@@ -13,7 +13,7 @@ Instructions for an AI agent continuing work in this repository. A human reader 
 
 This file is maintained. If you finish a document and the state below is stale, update it in the same turn. A stale AGENTS.md is worse than none, because the next session trusts it.
 
-`AGENTS.md` holds the durable rules and the track map. [HANDOFF.md](HANDOFF.md) holds the volatile state: the exact working-tree contents, the next chapter brief, the commit command, and the traps discovered so far. When the two disagree about progress, `HANDOFF.md` is newer; when they disagree about a rule, this file wins.
+`AGENTS.md` holds the durable rules and the track map. [HANDOFF.md](HANDOFF.md) holds the volatile state: the exact working-tree contents, the completion state, the commit command, and the traps discovered so far. When the two disagree about progress, `HANDOFF.md` is newer; when they disagree about a rule, this file wins.
 
 ---
 
@@ -50,7 +50,7 @@ As of 2026-12-13.
 
 Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, and `kubernetes/01` through `kubernetes/07`, each with a matching English transcript in `raw/docker/en/`.
 
-History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the next chapter brief are in [HANDOFF.md](HANDOFF.md).
+History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the completion state are in [HANDOFF.md](HANDOFF.md).
 
 ### Open items
 
@@ -60,7 +60,7 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
 - The Kubernetes track is complete: `kubernetes/01-kubernetes-introduction.md` through `kubernetes/07-jupyter-in-containers.md` are written, including the Jupyter session.
 
-### Remaining chapter map
+### Chapter map
 
 All 25 session chapters are written. The course is complete; there is no next chapter. The full transcript ends at 10:18:41.
 
@@ -162,6 +162,6 @@ Do not re-litigate these; they were reviewed:
 
 ## 8. Keeping this file useful
 
-Update section 3 after every document: the progress table, the next chapter, and the commit line. Update section 7 only when a style decision changes. Keep the whole file under roughly 200 lines; when it grows, move detail into PLAYBOOK.md rather than letting this page become a second method.
+Update section 3 after every document: the progress table and, when one exists, the next chapter. Update section 7 only when a style decision changes. Keep the whole file under roughly 200 lines; when it grows, move detail into PLAYBOOK.md rather than letting this page become a second method.
 
-Update [HANDOFF.md](HANDOFF.md) in the same turn as section 3. It carries the detail that would make this file too long: the working-tree list, the per-chapter brief, the source-line anchors, and the known traps. If a new trap is discovered while writing a document, record it in `HANDOFF.md` section 8 before finishing the turn.
+Update [HANDOFF.md](HANDOFF.md) in the same turn as section 3. It carries the detail that would make this file too long: the working-tree list, the completion record, the source-line anchors, and the known traps. If a new trap is discovered while reviewing a document, record it in `HANDOFF.md` section 8 before finishing the turn.
