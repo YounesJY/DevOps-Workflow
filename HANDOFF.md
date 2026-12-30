@@ -27,15 +27,15 @@ Update this file at the end of every document, in the same turn as the hub and `
 
 | Item | Value |
 | --- | --- |
-| Date | 2026-12-13 |
+| Date | 2026-12-30 |
 | Repository | `/home/unisjy/Documents/DevOpsWorkflow` (not the session's default directory; `cd` first) |
 | Branch | `main` |
-| Last content commit | `ec3e000 Add Jupyter in containers note` |
-| Ahead of `origin/main` | 0 commits; `main` is pushed through `ec3e000` |
-| Working tree | Only the unrelated `docker/06` diff; see section 3 |
-| Checker | 59 files, 0 errors, 0 warnings |
+| Last content commits | `46c3a12 Add full-screen screenshots to session notes`, after `56b4cba Add lazydocker tooling note` |
+| Ahead of `origin/main` | The two content commits above plus this handoff commit, pushed together after the snapshot |
+| Working tree | Only the pre-existing unrelated `docker/06` table-alignment diff remains. The screenshot pass, `notes/images/` (24 PNGs), and `tools/lazydocker.md` are committed. See sections 2 and 3 |
+| Checker | 60 files, 0 errors, 0 warnings; 24 image embeds resolve to 24 PNGs at 1920x1080 |
 
-The Swarm and Kubernetes 01-07 work is pushed through `ec3e000`. The course is complete; do not push again until there is a new change. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
+The course and the screenshot pass are complete and committed. The remote is HTTPS for fetch and SSH for push; there are no HTTPS credentials and no `gh` CLI.
 
 ### Cold start
 
@@ -46,7 +46,7 @@ git log --oneline -3
 python3 scripts/check-docs.py
 ```
 
-Expected: the checker prints `checked 59 files: 0 errors, 0 warnings`; `git status` shows only the unrelated `docker/06-docker-engine-architecture.md`. If anything else is modified, read the diff before writing; the user may have started review changes.
+Expected: the checker prints `checked 60 files: 0 errors, 0 warnings`; `git status` shows only the pre-existing `docker/06-docker-engine-architecture.md` table-alignment diff, and `git log` shows the handoff commit above `46c3a12`. If anything else is modified, read the diff before writing; the user may have started review changes.
 
 Do not assume the session directory is the repository. This session opened in `/home/unisjy/Documents/AI-Workflow`, which is a different, older directory. Every command in this file assumes the `cd` above.
 
@@ -98,6 +98,39 @@ The Docker track covers containers, architecture, installation, images, VSCode, 
 Every one of these has a transcript in `raw/docker/en/` with the same filename. Cross-link only to files in this table plus the hubs; a link to a missing file is a broken link.
 
 Swarm 01 is committed at `4de07d4`. Do not amend it; if review changes are requested, make a follow-up commit and update the matching transcript in the same commit.
+
+### Screenshot pass (2026-12-30)
+
+All 24 visual-bearing sessions now embed one full-screen 1920x1080 PNG from the source video under `notes/images/`. `kubernetes/01-kubernetes-introduction.md` is talk-only and has no image. Each embed is on its own line after the relevant paragraph with timestamped alt text and an italic caption. The images are flat `notes/images/<track>-<nn>-<slug>.png` files; the track prefix prevents collisions in the shared folder.
+
+| Session | Image | Frame | What is on screen |
+| --- | --- | --- | --- |
+| Docker 01 | `docker-01-vm-hypervisor.png` | 00:14:11 | Hypervisor sketch with web/app/db VMs and the DevOps build/stack split |
+| Docker 02 | `docker-02-template-and-os-modes.png` | 00:30:50 | VM template and OS box divided into user mode and kernel mode |
+| Docker 03 | `docker-03-play-with-docker.png` | 00:59:27 | Play with Docker running `docker container run -it alpine:latest sh` |
+| Docker 04 | `docker-04-docker-info.png` | 01:15:01 | Lower half of `docker info`: containerd/runc, Ubuntu 21.10, kernel 5.13, 8 CPUs, `/var/lib/docker` |
+| Docker 05 | `docker-05-apt-upgrade-in-container.png` | 01:39:43 | `apt upgrade` inside container `root@bd8d14ee0dfa` |
+| Docker 06 | `docker-06-dockerd-containerd-processes.png` | 01:48:35 | `ps -elf` greps showing `dockerd` and `containerd` |
+| Docker 07 | `docker-07-registry-repos.png` | 01:59:40 | Xournal registry box (`hub.docker.com`) holding repositories |
+| Docker 08 | `docker-08-vscode-docker-panel.png` | 02:40:00 | Docker sidebar, Getting Started page, and a Dockerfile |
+| Docker 09 | `docker-09-sql-server-container.png` | 03:01:43 | SQL Server extension connected to `master` beside the `mcr.microsoft.com/mssql/server:2019-latest` pull |
+| Docker 10 | `docker-10-host-network-ifconfig.png` | 03:28:21 | Host-network container `alp4`; `ifconfig` shows `docker0` (172.17.0.1) and `enp0s3` (192.168.1.128) |
+| Docker 11 | `docker-11-overlay2-layer.png` | 03:53:20 | `/var/lib/docker/overlay2/<id>` directory with `diff` and `link` |
+| Docker 12 | `docker-12-build-step-4.png` | 04:39:43 | Dockerfile and `docker build` Step 4/7; sidebar shows `asami76/pyflask` v1.1 and v1.0 |
+| Docker 13 | `docker-13-hadoop-dockerfile.png` | 05:42:17 | `containers/pseudo-dist` Dockerfile: `ubuntu:latest`, `HADOOP_*` env block, `hdpbootstrap.sh` |
+| Docker 14 | `docker-14-login-tag-push.png` | 06:12:17 | `docker login`, tag `pshadoopdeb:latest` as `asami76/pshdpdeb:v1.1`, then push |
+| Compose 01 | `compose-01-compose-logs.png` | 06:45:31 | `docker-compose.yml` beside Redis logs and Flask on `http://172.25.0.3:5000/` |
+| Swarm 01 | `swarm-01-visualizer.png` | 07:34:56 | Docker Samples visualizer with five nodes and `viz`/`web` tasks |
+| Swarm 02 | `swarm-02-atsea-shop.png` | 08:24:17 | AtSea Shop storefront reached over `https://localhost` |
+| Swarm 03 | `swarm-03-portainer-stacks.png` | 08:30:55 | Portainer Stacks list with `portainer` and `seastack` and the full left sidebar |
+| Kubernetes 02 | `k8s-02-control-plane.png` | 08:46:46 | Control-plane sketch: API server, `etcd`, clients, and worker boxes |
+| Kubernetes 03 | `k8s-03-dashboard-empty.png` | 09:03:44 | Kubernetes Dashboard Workloads page on `default`: "There is nothing to display here" |
+| Kubernetes 04 | `k8s-04-three-promises-deployment.png` | 09:16:00 | HA, scalability, and DR beside the Deployment/Pods sketch and replica-set note |
+| Kubernetes 05 | `k8s-05-bootcamp-v2.png` | 09:52:22 | Exposed page reporting `v=2` from pod `kubernetes-bootcamp-684bd555bb-4bsgl` |
+| Kubernetes 06 | `k8s-06-vscode-kubernetes.png` | 10:01:42 | VSCode `k8s.yaml` with `nodePort: 31111`, KUBERNETES sidebar, Service and Deployment output |
+| Kubernetes 07 | `k8s-07-jupyter-compose.png` | 10:11:04 | `docker-compose.yaml` in `notebooks` mapping `./notebooks:/home/jovyan/work` for the Jupyter services |
+
+The screenshots are evidence and resolved several ASR names used by earlier notes. The published notes now use the names visible on screen (`asami76`, `pseudo-dist` / `pseudo-dist-deb`, `hdpbootstrap.sh`, `pshadoop` / `pshadoopdeb` / `asami76/pshdpdeb`, tags `v1.0` / `v1.1` / `v1.2`, and stack name `seastack`). The raw English transcripts under `raw/docker/en/` still carry the ASR spellings (`a76`, `solodist`, `hadoop_bootstrap.sh`, `ps-hadoop`, stack "AtSea"); treat the screen as authoritative and the raw file as the machine record.
 
 ---
 
@@ -346,7 +379,7 @@ git status --short
 git log --oneline -3
 ```
 
-Expected: 59 files, 0 errors, 0 warnings, and only the unrelated `docker/06` diff in the working tree.
+Expected: 60 files, 0 errors, 0 warnings, and only the unrelated `docker/06` diff in the working tree.
 
 ---
 
@@ -425,6 +458,7 @@ The English transcripts are in `raw/docker/en/`, one per published document. Tra
 - Divergences between the lecture and current behaviour are kept as `**As taught:**` / `**Current:**` pairs. Do not silently modernise.
 - Uncertain or version-dependent claims get `> ⚠️ Verify:` naming exactly what needs checking.
 - Plain Markdown only: no wikilinks, no callouts, no HTML. No emojis except the summary pin and the warning sign.
+- Every visual-bearing session embeds one full-screen 1920x1080 PNG from the source video under `notes/images/`, on its own line after the relevant paragraph, with timestamped alt text and an italic caption. `kubernetes/01` is talk-only and has no image. The checker skips image embeds, so verify that every reference resolves, every file is used, and every PNG is 1920x1080.
 - Run `python3 scripts/check-docs.py` before reporting. Fix every error.
 - Commit only when the user asks. Push only when asked. Never force-push.
 
@@ -441,7 +475,8 @@ A session document is finished when all of these are true:
 7. `## Related` with two or three links, each followed by a dash and the reason to read it.
 8. `## 📌 Summary` with one durable, actionable fact per bullet; not a table of contents.
 9. No emojis outside the summary pin and verify notes, no wikilinks, no callouts, no HTML.
-10. The checker is clean, the transcript exists, the hub row is `Done`, and the previous document's `Next:` line points here.
+10. If the session has visual content, one 1920x1080 frame from the video is under `notes/images/` and is embedded with its timestamp; if a frame contradicts the prose, the prose is corrected.
+11. The checker is clean, the transcript exists, the hub row is `Done`, and the previous document's `Next:` line points here.
 
 ### Transcript format
 
@@ -506,6 +541,12 @@ The machine transcription mangles technical terms. Known corrections:
 | --- | --- |
 | Engine X | nginx |
 | ATSY / ATSY sample shop | atsea / `atsea-sample-shop-app` |
+| `a76` | `asami76` (Docker Hub account) |
+| `solodist` / `solodist-db` | `pseudo-dist` / `pseudo-dist-deb` |
+| `hadoop_bootstrap.sh` | `hdpbootstrap.sh` |
+| `ps-hadoop` / `ps-hadoop-db` | local images `pshadoop` / `pshadoopdeb`; target repository `asami76/pshdpdeb` |
+| `atsea` as the stack name in Portainer | `seastack` (the app and repo remain AtSea / `atsea-sample-shop-app`) |
+| "version 1.0 / 1.1 / 1.2" tags | `v1.0`, `v1.1`, `v1.2` |
 | Docker Swarm (in this course) | Swarm mode |
 | الكنتينرز | containers |
 | كوبر نيتس | Kubernetes |
@@ -515,22 +556,35 @@ Demo specifics from the course:
 
 - Swarm hosts: Apollo, Jupiter, Poseidon (managers), Juno, Hera (workers).
 - Advertise address: `192.168.128.10`; management port `2377`.
-- Docker Hub account in the earlier demos: `a76` (`a76/pyflask`, `a76/ps-hadoop`).
-- The Compose demo is `nigelpoulton/counter-app`; the Stack demo is the Docker Samples atsea shop.
-- The Portainer demo is the `atsea` stack from the previous chapter, viewed through the UI on port 9443.
+- Docker Hub account in the demos: `asami76` (`asami76/pyflask`, `asami76/hadoop-sudo`, target repository `asami76/pshdpdeb`; local Hadoop images `pshadoop` and `pshadoopdeb`).
+- The Compose demo is `nigelpoulton/counter-app`; the Stack demo is the Docker Samples AtSea Shop, deployed under the stack name `seastack`.
+- The Portainer demo views the `seastack` stack from the previous chapter on port 9443.
 - The course is from January 2022. Check every CLI and product claim against current docs, and keep both versions when they differ.
+
+### Screenshot capture procedure and traps
+
+The standard is one fresh capture per target at 1920x1080 PNG, no crop. The source is `https://www.youtube.com/watch?v=PrusdhS2lmo` (37200 seconds, max format height 1080).
+
+- The OpenCode Chromium config starts headless at 1280x900; call `emulate({ pageId, viewport: "1920x1080x1" })` before navigating on every fresh page.
+- For each target: `new_page about:blank`, find its numeric `pageId`, emulate, navigate to `watch?v=PrusdhS2lmo&t=<T>s`, and wait for `video`/`#movie_player`. Skip ads until `video.duration` is the full course length (check for `37200`), mute, and pause.
+- Hide YouTube chrome and overlays with CSS (`ytd-popup-container`, `.ytp-ad-*`, `.ytp-chrome-top`, `.ytp-chrome-bottom`, `.ytp-gradient-*`, `.ytp-pause-overlay`, `.ytp-tooltip`, `.ytp-cards-teaser`, `.ytp-caption-window-container`, `.ytp-ce-element`, `.ytp-endscreen-content`, `.ytp-autonav-endscreen`, `.ytp-spinner`, `.ytp-bezel`, `.ytp-overlays-container`, `.ytp-fullscreen-quick-actions`, `yt-player-quick-action-buttons`, `ytPlayerOverlayVideoDetailsRendererHost`, `.ytp-buffering-spinner`, `.ytp-iv-video-content`).
+- Enter fullscreen with `press_key f` and retry until `document.fullscreenElement` is true and the player rectangle is at least 1900x1060. Do not click `.ytp-fullscreen-button` through JavaScript: it reports fullscreen while leaving the player at 1344x756.
+- Request `hd1080` with `setPlaybackQualityRange('hd1080','hd1080')`, wait for `video.videoWidth === 1920`, pause, wait about 1.7 seconds for transient overlays, and take the viewport screenshot. Close the page.
+- Do not seek one page through several timestamps; the player crashes with "Something went wrong". Ads, bot checks, 403/503 responses, and webcam/whiteboard layouts are handled by retrying a fresh page. The white rounded link-like icon at bottom right is part of the video content, not a DOM overlay. The instructor's webcam corner is content and stays in the frame.
+
+The screenshots exposed ASR name errors in the published notes (`a76`, `solodist`, `hadoop_bootstrap.sh`, `ps-hadoop`, `1.1` tags, stack "atsea"). Those notes were corrected to the on-screen names; the raw English transcripts keep the original ASR spellings.
 
 ---
 
 ## 8. Resume checklist
 
 1. `cd /home/unisjy/Documents/DevOpsWorkflow`.
-2. Run `git status --short` and `git log --oneline -3`. Compare with section 3; if the tree changed, the user reviewed or committed something.
-3. Run `python3 scripts/check-docs.py`. It should print 59 files and no errors.
-4. All 25 session documents are committed and pushed through `ec3e000`. There is no next chapter. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
+2. Run `git status --short` and `git log --oneline -3`. Compare with section 1; if the tree changed, the user reviewed or committed something.
+3. Run `python3 scripts/check-docs.py`. It should print 60 files and no errors. For the screenshot pass, also confirm the 24 `notes/images/*.png` files are 1920x1080, every embed resolves, and no image is unused.
+4. All 25 session documents, the 24-image screenshot retrofit, and `tools/lazydocker.md` are committed through `46c3a12` and pushed. There is no next chapter. Commit only when the user asks, in the style above, and never include the unrelated `docker/06` diff. Commit `HANDOFF.md` separately after updating the snapshot.
 5. If the user asks for review, pick one document and read it against its transcript in `raw/docker/en/`. Do not batch-convert or rewrite several at once.
 6. Re-check any command or version claim that has aged: Jupyter image names and tags, Minikube drivers, the sample-deployment image, ingress-nginx, and Portainer. Keep divergences as pairs; keep unknowns as verify notes.
-7. When a review change alters meaning, update the matching transcript in the same follow-up commit. Do not amend published history.
+7. When a review change alters meaning, update the matching transcript in the same follow-up commit. Do not amend published history. For the screenshot pass, the raw transcripts intentionally keep the ASR names; the published notes carry the on-screen corrections.
 8. Update the hub row, `AGENTS.md`, and this file only when the status or the facts change.
 9. Run the checker and `git diff --check`. Fix every error.
 10. Report produced, verified, uncertain, and next.
@@ -543,11 +597,13 @@ The one-document-per-turn rule still applies to review: finish one document's wi
 
 - Stack 02 and Portainer 03 are committed (`15fe7ec`, `682737a`) and pushed. They await review; if review changes either, update the matching transcript and make a follow-up commit rather than amending history.
 - Kubernetes 01 is committed (`9e7e402`), 02 (`3cc2387`), 03 (`c6ae9e4`), 04 (`5c8e54b`), 05 (`396798b`), 06 (`3e72656`), and 07 (`ec3e000`); all are pushed with their transcripts, hub rows, `Next:` lines, and the `AGENTS.md` updates.
-- `HANDOFF.md` is committed as process material, separately from the session documents. The previous handoff commit is `f473209`; the README update and this snapshot are committed on top.
+- `HANDOFF.md` is committed as process material, separately from the session documents. The previous handoff commit is `f473209`; the screenshot content commit is `46c3a12`.
+- The screenshot retrofit is committed in `46c3a12`: `notes/images/` has 24 PNGs, 24 session notes have new embeds and on-screen name corrections, and README, AGENTS, and PLAYBOOK are updated. The `docker/06` embed was committed without its pre-existing table-alignment diff, which remains in the working tree.
 - The Swarm hub and the Kubernetes hub are consistent with the documents. The Kubernetes hub has all seven rows linked and `Done`; row 07 has no forward link.
-- `docker/06-docker-engine-architecture.md` has a pre-existing table-alignment diff. Leave it alone unless the user asks.
+- `tools/lazydocker.md` is a side-task guide added on 2026-12-13, committed in `56b4cba`. It is linked from the root README, is not part of the 25 session documents, and does not affect the track counts.
+- `docker/06-docker-engine-architecture.md` still has its pre-existing table-alignment diff uncommitted. Leave it alone unless the user asks.
 - Five older documents still use the older verify-note style instead of `As taught` / `Current` pairs: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them is optional.
-- `origin/main` is up to date; the last content commit is `ec3e000`, and the README and handoff follow-up commits sit on top. Push again only when the user asks.
+- `origin/main` is at `82a6ad1`; the screenshot pass and tooling note are pushed only when the user asks.
 - The 05/06 boundary (05 ends at 10:00:19, 06 starts at 10:00:22) and the 06/07 boundary (06 ends at 10:05:51, 07 starts at 10:05:53) are recorded in section 5 and applied in the documents. The course map's 10:01:21 marker for 06 lands inside the VSCode sidebar tour.
 - The final session is titled **Jupyter in Containers**, not "Jupyter on Kubernetes". The slice is Docker/Jupyter with no Kubernetes commands, so the document and transcript filenames use the container title.
 - The Jupyter images are the newest time-sensitive claim: new images are published only to Quay.io, and tags are rebuilt weekly. The document was checked on 2026-12-13; re-check the registry and login flow before relying on the commands.
