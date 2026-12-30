@@ -89,6 +89,10 @@ sudo docker info
 
 The output confirms the client and server versions, the number of containers, images, and the storage driver.
 
+![Terminal output from docker info showing containerd and runc versions, Ubuntu 21.10, kernel 5.13, 8 CPUs, and the Docker root directory at 01:15:01](../notes/images/docker-04-docker-info.png)
+
+*Video frame at 01:15:01: the lower half of `docker info` - containerd and runc versions, Ubuntu 21.10, kernel 5.13, and `/var/lib/docker`.*
+
 ---
 
 ## 4. How Do I Run Docker Without sudo?

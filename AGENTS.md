@@ -34,12 +34,13 @@ The method - transcript acquisition, chapter mapping, document anatomy, verifica
 5. Plain Markdown: no wikilinks, no callout blocks, no HTML. It must render in Obsidian, GitHub, and MarkText.
 6. Follow the existing format below instead of inventing a new one.
 7. Run `python3 scripts/check-docs.py` before reporting. Fix every error.
+8. Screenshots are evidence, not decoration. Capture them at 1920x1080 full-screen with browser automation, save them under `notes/images/` as `<track>-<nn>-<slug>.png`, and embed them in the matching note with a timestamped caption. If a frame contradicts the prose, fix the note.
 
 ---
 
 ## 3. Current state
 
-As of 2026-12-13.
+As of 2026-12-30.
 
 | Track | Chapter range | Written | Total | Next |
 | --- | --- | --- | --- | --- |
@@ -50,6 +51,8 @@ As of 2026-12-13.
 
 Written so far: `docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, and `kubernetes/01` through `kubernetes/07`, each with a matching English transcript in `raw/docker/en/`.
 
+Screenshots: 24 full-screen 1920x1080 PNGs in `notes/images/`, one per visual-bearing session (`docker/01` through `docker/14`, `docker-compose/01`, `swarm/01` through `swarm/03`, `kubernetes/02` through `kubernetes/07`). `kubernetes/01-kubernetes-introduction.md` is talk-only and has no image. Each image is embedded with a timestamped alt text and italic caption.
+
 History is not tracked here. Run `git log --oneline -1` and `git status`; this file goes stale the moment it is committed. The exact working tree, the uncommitted file list, and the completion state are in [HANDOFF.md](HANDOFF.md).
 
 ### Open items
@@ -59,6 +62,7 @@ History is not tracked here. Run `git log --oneline -1` and `git status`; this f
 - The Swarm track is complete: the cluster, the stack, and the Portainer session.
 - Docs 01-11 still state five corrections in the older verify-note style: 02 (user mode), 03 (founding dates), 04 (`docker` group risk), 06 (`runc`), 10 (`--link`). Converting them to `As taught` / `Current` pairs is optional and was not done yet.
 - The Kubernetes track is complete: `kubernetes/01-kubernetes-introduction.md` through `kubernetes/07-jupyter-in-containers.md` are written, including the Jupyter session.
+- The screenshot pass is complete: every visual-bearing session has one 1920x1080 frame from the source video under `notes/images/`, embedded with its timestamp. `kubernetes/01` has none because it is talk-only.
 
 ### Chapter map
 
@@ -102,6 +106,8 @@ docker/            one document per Docker chapter, numbered
 docker-compose/    one document, numbered
 swarm/             three documents, numbered
 kubernetes/        seven documents, numbered
+tools/             standalone tooling guides, not course sessions
+notes/images/      full-screen 1080p frames embedded in the session notes
 raw/docker/        Arabic transcript: .txt, .vtt, .segments.json
 raw/docker/en/     English transcript per chapter, same filename
 scripts/           check-docs.py

@@ -125,6 +125,10 @@ What happens, in order:
 3. It creates a container and starts the image's default command, here a shell.
 4. You land in a prompt that looks like a normal Linux shell - because it is one, running on the host kernel.
 
+![Play with Docker running docker container run -it alpine:latest sh and showing the pulled digest at 00:59:27](../notes/images/docker-03-play-with-docker.png)
+
+*Video frame at 00:59:27: Play with Docker runs `docker container run -it alpine:latest sh`, pulls the image, and opens a shell.*
+
 Inside the container:
 
 ```bash

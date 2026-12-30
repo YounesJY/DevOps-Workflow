@@ -16,7 +16,7 @@ English notes from the Arabic course **"Docker and Kubernetes - العلبة د�
 
 10 hours 20 minutes, one continuous video, covered in 25 session notes.
 
-**Status:** complete. All 25 session notes, the four track hubs, and their English transcripts are written.
+**Status:** complete. All 25 session notes, the four track hubs, and their English transcripts are written, and every visual-bearing session includes a 1080p frame from the video under `notes/images/`.
 
 ## Tracks
 
@@ -29,12 +29,17 @@ English notes from the Arabic course **"Docker and Kubernetes - العلبة د�
 
 Start here if you are new: [Containers: Introduction](docker/01-containers-introduction.md) explains the problem, then [Container Architecture](docker/02-container-architecture.md) explains the mechanism.
 
+## Tooling notes
+
+- [Lazydocker](tools/lazydocker.md) - a terminal UI for daily Docker and Compose work, with install steps, keybindings, and safe cleanup habits.
+
 ## How these notes were made
 
 The video has no captions, so the audio was transcribed locally with Whisper and then converted into structured notes by an AI coding agent, one session per pass. Each document was reviewed and corrected by hand. The agent's instructions, including the rules for uncertainty and verification, are published rather than hidden, so the output can be audited and the process repeated.
 
 - Source transcript: `raw/docker/docker-kubernetes-course.ar.txt` (Arabic)
 - Per-session English transcripts: `raw/docker/en/`
+- Full-screen 1080p frames captured from the source video with browser automation: `notes/images/`, embedded in each visual-bearing session with its timestamp
 - Commands and technical claims are checked against the instructor's repository, `github.com/ahmedsami76/AraBigData`, and current documentation
 - Anything uncertain or outdated is marked with `> ⚠️ Verify:`
 - Transcripts were machine-generated, so commands were reconstructed from context and dialect terms were translated by meaning

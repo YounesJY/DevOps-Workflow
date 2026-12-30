@@ -39,6 +39,10 @@ An operating system is two very different halves, and the split is the whole arg
 
 A virtual machine duplicates both halves for every guest. The kernel is the expensive, privileged part, and it is also the part that does not need duplicating: the host already has one running.
 
+![Xournal sketch of VM clones from a template and an OS stack split into user mode and kernel mode at 00:30:50](../notes/images/docker-02-template-and-os-modes.png)
+
+*Video frame at 00:30:50: VM clones spawn from a template beside the OS box divided into user mode and kernel mode.*
+
 > ⚠️ Verify: The transcript mixes "user mode" with what it calls "OS specifications" (distro-level userland). The distinction above is the accurate one; the instructor's phrasing is looser.
 
 ---

@@ -85,6 +85,10 @@ Two details that make it more useful than a `ls`:
 
 For a container, the panel also tells you which image it came from, which is the question people ask most often when a container is misbehaving.
 
+![VSCode Docker sidebar listing containers and images beside an open Dockerfile and the Getting Started with Docker page at 02:40:00](../notes/images/docker-08-vscode-docker-panel.png)
+
+*Video frame at 02:40:00: the Docker sidebar lists local containers and images next to a Dockerfile tab in the editor.*
+
 ---
 
 ## 5. What Does "Run Interactive" Actually Do?

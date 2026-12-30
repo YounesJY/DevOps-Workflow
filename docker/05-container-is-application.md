@@ -176,6 +176,10 @@ apt-get upgrade
 
 They work. The container has a package manager, network access, and a writable filesystem. New files appear, old files change.
 
+![Terminal inside a container prompt root@bd8d14ee0dfa running apt upgrade and unpacking linux-libc-dev at 01:39:43](../notes/images/docker-05-apt-upgrade-in-container.png)
+
+*Video frame at 01:39:43: `apt upgrade` runs inside the container `bd8d14ee0dfa`, fetching a Debian security package into the writable layer.*
+
 But the changes land in a layer **on top of the image**, not in the image:
 
 | Layer | Contents | Writable |

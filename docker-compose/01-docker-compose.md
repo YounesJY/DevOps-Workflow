@@ -371,6 +371,10 @@ The output shows the resources as they appear:
 
 Open `http://localhost:5000` and refresh. The page increments the count because the request reaches Flask, Flask increments `hits` in Redis, and Redis returns the new value.
 
+![VSCode with docker-compose.yml open beside terminal logs from counter-app-redis-1 and counter-app-web-fe-1, where Flask reports http://172.25.0.3:5000/ at 06:45:31](../notes/images/compose-01-compose-logs.png)
+
+*Video frame at 06:45:31: the Compose file and the combined container logs - Redis ready and Flask serving on the container network at `http://172.25.0.3:5000/`.*
+
 | Command | Effect |
 | --- | --- |
 | `docker compose up` | Run in the foreground with logs |

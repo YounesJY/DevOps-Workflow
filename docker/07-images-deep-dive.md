@@ -128,9 +128,9 @@ Two separate conventions that both live in the name.
 | --- | --- | --- |
 | `python` | `library/python` | Official image |
 | `alpine` | `library/alpine` | Official image |
-| `a76/hadoop-sudo` | That user's repository | Community image, maintained by its author |
+| `asami76/hadoop-sudo` | That user's repository | Community image, maintained by its author |
 
-Typing `docker image pull hadoop-sudo` does not find the community image, because the account prefix is part of the address. `a76/hadoop-sudo` does.
+Typing `docker image pull hadoop-sudo` does not find the community image, because the account prefix is part of the address. `asami76/hadoop-sudo` does.
 
 > ⚠️ Verify: `latest` is simply the default tag. It can point at an old build, and many official images keep it in sync with their newest stable release only by policy. Pin a specific tag or digest when reproducibility matters.
 
@@ -148,6 +148,10 @@ A registry is the server side of image distribution.
 | Self-hosted (`registry:2`) | You | Air-gapped or internal distribution |
 
 The structure inside a registry mirrors the name: registry → repositories → tags → image manifests → layers.
+
+![Xournal sketch of the hub.docker.com registry drawn as a box containing repositories such as ubuntu at 01:59:40](../notes/images/docker-07-registry-repos.png)
+
+*Video frame at 01:59:40: the whiteboard draws `hub.docker.com` as a registry box holding repositories.*
 
 The instructor's demo is Docker Hub itself: searching, opening a repository, reading its README (a Markdown file, rendered like a GitHub README), and checking the tag list and the pull counts. The pull count is a rough proxy for how widely an image is trusted.
 
@@ -216,8 +220,8 @@ The chapter's second half is a demo that appears to break the "one process per c
 **The demo:** a Hadoop image, pulled from Docker Hub.
 
 ```bash
-docker image pull a76/hadoop-sudo
-docker container run -it a76/hadoop-sudo bash
+docker image pull asami76/hadoop-sudo
+docker container run -it asami76/hadoop-sudo bash
 ```
 
 The pull output is the lesson in itself:

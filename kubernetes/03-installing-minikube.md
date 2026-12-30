@@ -277,6 +277,10 @@ Four kinds of object, organized by namespace.
 
 The namespace selector at the top is the first control to notice. It starts on `default`, which is where your own objects will go. On a fresh cluster that namespace is empty, so the workload pages are empty too.
 
+![Kubernetes Dashboard Workloads page for the default namespace showing 'There is nothing to display here' at 09:03:44](../notes/images/k8s-03-dashboard-empty.png)
+
+*Video frame at 09:03:44: the Workloads page on the `default` namespace of a fresh Minikube cluster.*
+
 Switch to `kube-system` and the cluster's own objects appear: the control plane pods, CoreDNS, `kube-proxy`, and the storage provisioner. Click the node and it reports CPU and memory capacity, the pods scheduled on it, and its age.
 
 The dashboard also has an **Events** view. It is the same event stream `kubectl describe` reads, and it is often the fastest place to see why a pod is not starting.

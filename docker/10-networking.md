@@ -186,6 +186,10 @@ docker container run -d --network host nginx
 
 The container's `ifconfig` now shows the host's adapters and addresses, including the LAN address. Nothing is mapped, because nothing needs to be - the process is bound to the host's ports as if it had been started there.
 
+![VSCode terminal running ifconfig in a host-network container, showing docker0 at 172.17.0.1 and enp0s3 at 192.168.1.128 at 03:28:21](../notes/images/docker-10-host-network-ifconfig.png)
+
+*Video frame at 03:28:21: a `--network host` container named `alp4` reports the host name `apollo` and shows `docker0` (172.17.0.1) and `enp0s3` (192.168.1.128).*
+
 That is powerful and rarely correct:
 
 - Two containers cannot both bind port 80.

@@ -79,22 +79,22 @@ The lecture names Docker Hub, Amazon ECR, Azure Container Registry, and Google's
 A repository is a named collection of images. A tag is one version inside it.
 
 ```text
-docker.io / a76 / ps-hadoop : 1.1
+docker.io / asami76 / pshdpdeb : v1.1
    |         |        |        |
 registry   account  repository tag
 ```
 
 | Term | Meaning | Example |
 | --- | --- | --- |
-| Image | The artifact: layers plus metadata | The bytes behind `1.1` |
-| Repository | The name shared by all versions | `a76/ps-hadoop` |
-| Tag | A human-readable pointer to one image | `1.1`, `latest`, `db` |
+| Image | The artifact: layers plus metadata | The bytes behind `v1.1` |
+| Repository | The name shared by all versions | `asami76/pshdpdeb` |
+| Tag | A human-readable pointer to one image | `v1.1`, `latest`, `db` |
 | Digest | The content hash of the manifest | `sha256:9f2c...` |
 
 The same repository can hold many tags, and the same image can carry several tags. The tag is a label, not a copy.
 
 ```bash
-docker image ls --digests a76/ps-hadoop
+docker image ls --digests asami76/pshdpdeb
 ```
 
 That command shows the digest next to each tag. Two tags with the same digest are two names for one image.
@@ -114,7 +114,7 @@ It prompts for a username and a password, and stores the result for later comman
 | Command | Use |
 | --- | --- |
 | `docker login` | Docker Hub, interactive |
-| `docker login -u a76` | Prompt for the password only |
+| `docker login -u asami76` | Prompt for the password only |
 | `docker login registry.example.com` | A registry other than Docker Hub |
 | `docker logout` | Remove the stored credentials |
 
@@ -125,7 +125,7 @@ The credentials are written to `~/.docker/config.json`, which is convenient and 
 **Current:** Docker Hub accepts a personal access token in place of the password, and requires one once two-factor authentication is enabled. The command is unchanged; the secret is a token. Use `--password-stdin` so the token does not land in the shell history:
 
 ```bash
-echo "$DOCKERHUB_TOKEN" | docker login --username a76 --password-stdin
+echo "$DOCKERHUB_TOKEN" | docker login --username asami76 --password-stdin
 ```
 
 > ⚠️ Verify: On Linux, `docker login` warns that the password is stored unencrypted in `~/.docker/config.json`. That warning is accurate. Configure a credential helper if the machine is shared.
@@ -137,22 +137,22 @@ echo "$DOCKERHUB_TOKEN" | docker login --username a76 --password-stdin
 Because the name decides the namespace, and you do not own the one Docker assumes.
 
 ```bash
-docker push ps-hadoop:1.1
+docker push pshdpdeb:v1.1
 # denied: requested access to the resource is denied
 ```
 
-With no account in the name, Docker resolves the target to `docker.io/library/ps-hadoop:1.1`. That is the namespace for official images, and only Docker Inc. can push there.
+With no account in the name, Docker resolves the target to `docker.io/library/pshdpdeb:v1.1`. That is the namespace for official images, and only Docker Inc. can push there.
 
 The fix is the account name:
 
 ```bash
-docker push a76/ps-hadoop:1.1
+docker push asami76/pshdpdeb:v1.1
 ```
 
 | Image name | Resolves to | Who can push |
 | --- | --- | --- |
-| `ps-hadoop:1.1` | `docker.io/library/ps-hadoop:1.1` | Docker Inc. |
-| `a76/ps-hadoop:1.1` | `docker.io/a76/ps-hadoop:1.1` | The account `a76` |
+| `pshdpdeb:v1.1` | `docker.io/library/pshdpdeb:v1.1` | Docker Inc. |
+| `asami76/pshdpdeb:v1.1` | `docker.io/asami76/pshdpdeb:v1.1` | The account `asami76` |
 | `registry.example.com/team/app:1.0` | That private registry | Whoever the registry allows |
 
 **The account name is part of the image name, not a setting.** Renaming the local image is therefore the step before the first push, and that is what `docker tag` does.
@@ -164,20 +164,20 @@ docker push a76/ps-hadoop:1.1
 `docker tag` creates a new name for an existing image. It does not copy the layers.
 
 ```bash
-docker tag ps-hadoop:latest a76/ps-hadoop:1.1
-docker tag ps-hadoop:latest a76/ps-hadoop:latest
+docker tag pshadoopdeb:latest asami76/pshdpdeb:v1.1
+docker tag pshadoopdeb:latest asami76/pshdpdeb:latest
 ```
 
 | Before | After | What changed |
 | --- | --- | --- |
-| `ps-hadoop:latest` | `a76/ps-hadoop:1.1` | A second name for the same image |
+| `pshadoopdeb:latest` | `asami76/pshdpdeb:v1.1` | A second name for the same image |
 | One entry in `docker image ls` | Two entries, one `IMAGE ID` | Nothing but the reference |
 
 ```bash
 docker image ls
 # REPOSITORY              TAG       IMAGE ID       SIZE
-# ps-hadoop               latest    4f2c9a1b7d3e   1.8GB
-# a76/ps-hadoop           1.1       4f2c9a1b7d3e   1.8GB
+# pshadoopdeb             latest    4f2c9a1b7d3e   1.8GB
+# asami76/pshdpdeb        v1.1      4f2c9a1b7d3e   1.8GB
 ```
 
 The repeated `IMAGE ID` is the proof. A tag is a pointer, and two pointers to the same image cost nothing.
@@ -189,25 +189,25 @@ The repeated `IMAGE ID` is the proof. A tag is a pointer, and two pointers to th
 Push the name that includes the account:
 
 ```bash
-docker push a76/ps-hadoop:1.1
+docker push asami76/pshdpdeb:v1.1
 ```
 
 The output lists each layer as it uploads, then the digest of the manifest.
 
 ```text
-The push refers to repository [docker.io/a76/ps-hadoop]
+The push refers to repository [docker.io/asami76/pshdpdeb]
 5f70bf18a086: Pushed
 8d3e5c1a2b4f: Pushed
-1.1: digest: sha256:... size: 1789
+v1.1: digest: sha256:... size: 1789
 ```
 
 | Flag | Effect |
 | --- | --- |
-| `docker push a76/ps-hadoop:1.1` | Push that one tag |
-| `docker push a76/ps-hadoop` | Push `:latest`, because that is the default tag |
-| `docker push --all-tags a76/ps-hadoop` | Push every tag in the repository |
+| `docker push asami76/pshdpdeb:v1.1` | Push that one tag |
+| `docker push asami76/pshdpdeb` | Push `:latest`, because that is the default tag |
+| `docker push --all-tags asami76/pshdpdeb` | Push every tag in the repository |
 
-Pushing one tag does not push the others. If a repository has `1.1` and `latest`, either push both or use `--all-tags`.
+Pushing one tag does not push the others. If a repository has `v1.1` and `latest`, either push both or use `--all-tags`.
 
 ---
 
@@ -222,6 +222,10 @@ Docker Hub creates the repository if it does not exist, and the image appears un
 | `docker push` | Layers upload; the manifest is written last |
 | Open the repository page | The new repository, its tags, and its compressed size |
 
+![VSCode terminal showing docker login succeeded, docker tag pshadoopdeb:latest asami76/pshdpdeb:v1.1, and docker image push asami76/pshdpdeb:v1.1 at 06:12:17](../notes/images/docker-14-login-tag-push.png)
+
+*Video frame at 06:12:17: `docker login`, `docker tag`, and `docker image push` in sequence.*
+
 The manifest is written after the layers, so an interrupted push does not leave a tag pointing at an incomplete image. Push again and the registry resumes from the layers it already has.
 
 > ⚠️ Verify: Docker Hub creates a missing repository on the first push. Some private registries, including ECR, require the repository to be created first, and the push fails with a different error if it is missing.
@@ -233,8 +237,8 @@ The manifest is written after the layers, so an interrupted push does not leave 
 It is the tag Docker applies when you do not give one. It is not a promise about which build is newest.
 
 ```bash
-docker build -t a76/ps-hadoop .          # same as :latest
-docker pull a76/ps-hadoop                # same as :latest
+docker build -t asami76/pshdpdeb .          # same as :latest
+docker pull asami76/pshdpdeb                # same as :latest
 ```
 
 **As taught:** when a new version is ready, tag it `latest` so the repository points at the newest build.
@@ -242,16 +246,16 @@ docker pull a76/ps-hadoop                # same as :latest
 **Current:** `latest` is an ordinary tag that happens to be the default. Docker does not move it when you push a new version, and a repository can have `latest` pointing at an old image for months. Tag it deliberately, and pin a version or digest in anything that must be reproducible:
 
 ```bash
-docker tag a76/ps-hadoop:1.1 a76/ps-hadoop:latest
-docker push a76/ps-hadoop:latest
+docker tag asami76/pshdpdeb:v1.1 asami76/pshdpdeb:latest
+docker push asami76/pshdpdeb:latest
 ```
 
 | Reference | What it means |
 | --- | --- |
-| `a76/ps-hadoop` | `a76/ps-hadoop:latest` |
-| `a76/ps-hadoop:latest` | Whatever that tag currently points at |
-| `a76/ps-hadoop:1.1` | A named version, still mutable |
-| `a76/ps-hadoop@sha256:...` | An immutable digest |
+| `asami76/pshdpdeb` | `asami76/pshdpdeb:latest` |
+| `asami76/pshdpdeb:latest` | Whatever that tag currently points at |
+| `asami76/pshdpdeb:v1.1` | A named version, still mutable |
+| `asami76/pshdpdeb@sha256:...` | An immutable digest |
 
 **A tag can move; a digest cannot.** Use tags for humans and digests for deployment.
 
@@ -262,7 +266,7 @@ docker push a76/ps-hadoop:latest
 Because layers are content-addressed. The registry already has a layer whose digest matches, so it does not need the bytes again.
 
 ```bash
-docker push a76/ps-hadoop:1.1
+docker push asami76/pshdpdeb:v1.1
 # ...
 # Layer already exists
 ```

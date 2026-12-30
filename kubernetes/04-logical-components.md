@@ -98,6 +98,10 @@ The Deployment is the object you write. The ReplicaSet is the object that actual
 | ReplicaSet | Maintains the requested number of matching pods | Rarely; the Deployment creates it |
 | Pod | Runs the containers | Rarely; the ReplicaSet creates it |
 
+![Xournal sketch of high availability, scalability, and disaster recovery beside a Deployment box containing pods at 09:16:00](../notes/images/k8s-04-three-promises-deployment.png)
+
+*Video frame at 09:16:00: HA, scalability, and DR beside the Deployment box holding pods and the replica-set update note.*
+
 **As taught:** A Deployment is a group of pods, and you set the replica count on the Deployment.
 
 **Current:** A Deployment creates and owns a ReplicaSet, and the ReplicaSet creates the pods. You still set the replica count on the Deployment, but the ReplicaSet is the object that watches the count. This matters when you debug: `kubectl get deploy` shows the desired state, `kubectl get rs` shows the current and previous ReplicaSets, and `kubectl get pods` shows the instances.

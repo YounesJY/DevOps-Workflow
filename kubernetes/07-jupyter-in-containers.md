@@ -140,6 +140,10 @@ docker run -it --rm \
 
 Now `/home/jovyan/work` in the container is `$HOME/jupyter-work` on the host. A notebook saved there is a normal file on the host, owned by you, and it outlives every container built from the image.
 
+![VSCode showing docker-compose.yaml with minimal and scipy Jupyter services mounting ./notebooks to /home/jovyan/work at 10:11:04](../notes/images/k8s-07-jupyter-compose.png)
+
+*Video frame at 10:11:04: the instructor's notebooks project maps `./notebooks` to `/home/jovyan/work` for the minimal and SciPy Jupyter services.*
+
 The subtlety is the default root. A notebook created at the top of the file browser lands in `/home/jovyan`, which is not mounted. Open the `work` folder before creating the notebook, or start the server with that folder as its root:
 
 ```bash

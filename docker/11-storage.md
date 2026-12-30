@@ -41,6 +41,10 @@ The image is read-only layers; when a container starts, Docker adds one more lay
 /var/lib/docker/overlay2/<layer-id>/diff
 ```
 
+![Terminal inside /var/lib/docker/overlay2 showing a layer directory with diff and link at 03:53:20](../notes/images/docker-11-overlay2-layer.png)
+
+*Video frame at 03:53:20: the overlay2 layer directory on the host contains `diff` and `link`.*
+
 The demo makes it concrete: create a file inside the container's `/tmp`, then look at that directory on the host and find the same file.
 
 | Action | Effect on the layer |
@@ -234,18 +238,18 @@ Flask prints its development-server warning and listens on port 5000. That is th
 Then, from the host:
 
 ```bash
-docker container commit python-flask a76/pyflask:version1.0
+docker container commit python-flask asami76/pyflask:v1.0
 ```
 
 | Argument | Meaning |
 | --- | --- |
 | `python-flask` | The container to snapshot |
-| `a76/pyflask:version1.0` | The repository and tag to create |
+| `asami76/pyflask:v1.0` | The repository and tag to create |
 
 The new image appears in `docker image ls`, and a container from it starts with Flask already installed and the code already present:
 
 ```bash
-docker container run -it -p 5000:5000 a76/pyflask:version1.0 python /app/hello.py
+docker container run -it -p 5000:5000 asami76/pyflask:v1.0 python /app/hello.py
 ```
 
 Browsing `localhost:5000` returns the page, served by the Flask dev server inside the container.

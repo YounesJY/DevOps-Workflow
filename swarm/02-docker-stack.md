@@ -50,13 +50,13 @@ The two pieces are easy to separate:
 
 The command is a client. It parses the file, creates the missing networks, creates any secret the file does not mark external, and calls the Swarm API to create or update each service. The manager nodes still run the orchestration loop from the previous chapter.
 
-Stack prefixes what it creates with the stack name. Deploying `atsea` produces services named `atsea_appserver`, `atsea_database`, and so on, and networks named `atsea_front-tier`. That prefix is how several stacks can share one swarm without colliding.
+Stack prefixes what it creates with the stack name. Deploying `seastack` produces services named `seastack_appserver`, `seastack_database`, and so on, and networks named `seastack_front-tier`. That prefix is how several stacks can share one swarm without colliding.
 
 A stack needs a swarm, but not a large one:
 
 ```bash
 docker swarm init
-docker stack deploy -c docker-stack.yml atsea
+docker stack deploy -c docker-stack.yml seastack
 ```
 
 A single-node swarm is enough for the command to work. A standalone Docker engine that never ran `docker swarm init` is not.
@@ -331,7 +331,7 @@ Every one of these fields has a `docker service create` or `docker service updat
 `rollback_config` is not in this file. The sample relies on `update_config.failure_action: rollback`, which rolls back the service that failed to update. A manual rollback is still available per service:
 
 ```bash
-docker service update --rollback atsea_appserver
+docker service update --rollback seastack_appserver
 ```
 
 ---
@@ -523,14 +523,14 @@ The `staging` token is also a placeholder. Replace it with a value that looks li
 Run the command on a manager:
 
 ```bash
-docker stack deploy -c docker-stack.yml atsea
+docker stack deploy -c docker-stack.yml seastack
 ```
 
 | Part | Meaning |
 | --- | --- |
 | `docker stack deploy` | Read the file and reconcile the stack |
 | `-c docker-stack.yml` | The Compose-format file to read |
-| `atsea` | The stack name, used as the prefix for every object |
+| `seastack` | The stack name, used as the prefix for every object |
 
 The command creates the three networks, references the four external secrets, and creates five services. It does not build the images. Stack has no build step; the images must already be in a registry the nodes can reach, or already present on every node.
 
@@ -539,7 +539,7 @@ The images in this sample are public on Docker Hub, so the nodes can pull them. 
 The command returns before the services have converged. The default is detached operation; watch the replicas instead of assuming the stack is ready when the prompt returns:
 
 ```bash
-docker stack services atsea
+docker stack services seastack
 ```
 
 If the stack already exists, the same command updates it. Stack compares the file with the running services and changes only what differs.
@@ -555,24 +555,24 @@ Four commands answer most questions.
 | Command | Question it answers |
 | --- | --- |
 | `docker stack ls` | Which stacks exist, and how many services each has |
-| `docker stack services atsea` | Which services are in this stack, and how many replicas are ready |
-| `docker stack ps atsea` | Which tasks exist, on which nodes, and in what state |
+| `docker stack services seastack` | Which services are in this stack, and how many replicas are ready |
+| `docker stack ps seastack` | Which tasks exist, on which nodes, and in what state |
 | `docker service ls` | The same services from the Swarm side, without the stack grouping |
 
 ```text
 $ docker stack ls
-NAME      SERVICES   ORCHESTRATOR
-atsea     5          Swarm
+NAME       SERVICES   ORCHESTRATOR
+seastack   5          Swarm
 ```
 
 ```text
-$ docker stack services atsea
-ID             NAME                     MODE         REPLICAS   IMAGE
-j8m2...        atsea_appserver          replicated   2/2        dockersamples/atsea_app:latest
-k3p9...        atsea_database           replicated   1/1        dockersamples/atsea_db:latest
-m7q1...        atsea_payment_gateway    replicated   1/1        dockersamples/atseasampleshopapp_payment_gateway:latest
-n5r4...        atsea_reverse_proxy      replicated   1/1        dockersamples/atseasampleshopapp_reverse_proxy:latest
-p2s8...        atsea_visualizer         replicated   1/1        dockersamples/visualizer:stable
+$ docker stack services seastack
+ID             NAME                       MODE         REPLICAS   IMAGE
+j8m2...        seastack_appserver         replicated   2/2        dockersamples/atsea_app:latest
+k3p9...        seastack_database          replicated   1/1        dockersamples/atsea_db:latest
+m7q1...        seastack_payment_gateway   replicated   1/1        dockersamples/atseasampleshopapp_payment_gateway:latest
+n5r4...        seastack_reverse_proxy     replicated   1/1        dockersamples/atseasampleshopapp_reverse_proxy:latest
+p2s8...        seastack_visualizer        replicated   1/1        dockersamples/visualizer:stable
 ```
 
 The IDs and image digests differ between runs. The exact columns vary by Docker version; the stack prefix, the mode, and the ready count are the parts to read.
@@ -582,19 +582,23 @@ The IDs and image digests differ between runs. The exact columns vary by Docker 
 `docker stack ps` goes one level down, to tasks:
 
 ```text
-$ docker stack ps atsea
-ID        NAME                   IMAGE                    NODE     DESIRED STATE   CURRENT STATE
-a1...     atsea_appserver.1      dockersamples/atsea_app  juno     Running         Running 2 minutes ago
-a2...     atsea_appserver.2      dockersamples/atsea_app  hera     Running         Running 2 minutes ago
-b1...     atsea_database.1       dockersamples/atsea_db   juno     Running         Running 2 minutes ago
-c1...     atsea_payment_gateway.1 ...                     hera     Running         Running 1 minute ago
-d1...     atsea_reverse_proxy.1  ...                      juno     Running         Running 2 minutes ago
-e1...     atsea_visualizer.1     dockersamples/visualizer apollo   Running         Running 2 minutes ago
+$ docker stack ps seastack
+ID        NAME                         IMAGE                    NODE     DESIRED STATE   CURRENT STATE
+a1...     seastack_appserver.1         dockersamples/atsea_app  juno     Running         Running 2 minutes ago
+a2...     seastack_appserver.2         dockersamples/atsea_app  hera     Running         Running 2 minutes ago
+b1...     seastack_database.1          dockersamples/atsea_db   juno     Running         Running 2 minutes ago
+c1...     seastack_payment_gateway.1   ...                      hera     Running         Running 1 minute ago
+d1...     seastack_reverse_proxy.1     ...                      juno     Running         Running 2 minutes ago
+e1...     seastack_visualizer.1        dockersamples/visualizer apollo   Running         Running 2 minutes ago
 ```
 
 A task in `Pending` with an error such as "no suitable node" points back to section 11. A task in `Rejected` usually points to a missing image or a secret that was not created.
 
 The visualizer is the graphical version of the same information. It reads the Docker socket and draws the five services, their tasks, and the nodes. Because the port is published on the routing mesh, any node's address on port `8001` opens it.
+
+![Firefox showing the Atsea Shop storefront served by the deployed stack, with product cards and ADD buttons at 08:24:17](../notes/images/swarm-02-atsea-shop.png)
+
+*Video frame at 08:24:17: the Atsea Shop storefront served by the stack, reached through the reverse proxy on `https://localhost`.*
 
 ---
 
@@ -603,7 +607,7 @@ The visualizer is the graphical version of the same information. It reads the Do
 Updating a stack is editing the file and running the same command again.
 
 ```bash
-docker stack deploy -c docker-stack.yml atsea
+docker stack deploy -c docker-stack.yml seastack
 ```
 
 Stack compares the desired state with the running services. A changed image reference triggers a service update; an unchanged service is left alone. The `update_config` in the file controls how the update proceeds: `parallelism: 2` updates two application tasks at a time, and `failure_action: rollback` returns to the previous specification if a task fails to converge.
@@ -611,13 +615,13 @@ Stack compares the desired state with the running services. A changed image refe
 There is no `docker stack rollback` command. The rollback controls live in the service definition, and a manual rollback is per service:
 
 ```bash
-docker service update --rollback atsea_appserver
+docker service update --rollback seastack_appserver
 ```
 
 Removing the stack is one command:
 
 ```bash
-docker stack rm atsea
+docker stack rm seastack
 ```
 
 It removes the stack's services and the networks and secrets that the stack created. The external secrets are not owned by the stack, so they remain; remove them separately when nothing uses them. Named volumes are not removed by `docker stack rm`; check `docker volume ls` if you expected the command to clean them up.
@@ -670,7 +674,7 @@ The instructor's verdict is direct: Swarm is a learning tool and a small Docker-
 - A stack is a group of interrelated services defined by one Compose-format file and deployed to a swarm as a unit.
 - `docker stack deploy -c <file> <stack>` creates or updates the services, networks, and secrets described by the file.
 - Stack must run on a swarm manager; a single-node swarm is enough, but a standalone engine is not.
-- The stack name becomes a prefix: `atsea` produces `atsea_appserver`, `atsea_front-tier`, and so on.
+- The stack name becomes a prefix: `seastack` produces `seastack_appserver`, `seastack_front-tier`, and so on.
 - The sample file has four top-level keys: `version`, `services`, `networks`, and `secrets`.
 - `front-tier`, `back-tier`, and `payment` separate the proxy, the database, and the payment gateway; only the application server is on all three.
 - Overlay networks are the default for a stack; `payment` also enables encryption with `driver_opts: encrypted: 'yes'`.

@@ -79,6 +79,10 @@ For each session:
   repo, official docs, the actual version in use. Where sources disagree,
   state the difference instead of picking a winner silently.
 - Keep the instructor's structure and emphasis. Add precision, not opinions.
+- Capture one full-screen 1920x1080 frame for each visual-bearing session
+  with browser automation, save it under notes/images/, and embed it with
+  a timestamped caption. If a frame contradicts the prose, fix the prose.
+  Follow PLAYBOOK.md section 5.6 for the capture procedure.
 
 END EVERY TURN WITH
 - What was produced.
@@ -126,6 +130,8 @@ repo/
 │   └── 02-container-architecture.md
 ├── kubernetes/
 │   └── README.md
+├── notes/
+│   └── images/                # full-screen frames embedded in the session notes
 ├── raw/
 │   └── docker/
 │       ├── course.ar.txt      # full transcript, timestamped
@@ -296,7 +302,31 @@ Never silently modernise. The notes are a record of the course plus a correction
 
 Use the pair for real divergences only. Framing that is merely my interpretation does not become an "As taught" claim; it is edited to match what he actually said.
 
-### 5.6 Failure modes seen in practice
+### 5.6 Screenshots as evidence
+
+When the video shows a diagram, a terminal, an editor, or a UI, one frame is worth more than a paragraph of reconstruction. Capture one full-screen frame per visual-bearing session; skip a session that is talk-only.
+
+The standard is **1920x1080 PNG, no crop**:
+
+1. Open a fresh browser page per target, emulate a `1920x1080x1` viewport, and navigate to the video at the chosen timestamp.
+2. Wait for the video element to load, skip any ad, mute, and pause. Hide YouTube chrome and overlays with CSS; leave the video content alone.
+3. Enter fullscreen with the `f` key, not by clicking the player button through JavaScript. Verify `document.fullscreenElement` and a player rectangle of at least 1900x1060.
+4. Request `hd1080`, wait until `video.videoWidth === 1920`, pause, wait about 1.5-1.8 seconds for transient overlays to fade, and screenshot the viewport directly.
+5. Close the page. Do not seek one page through several timestamps; a fresh page avoids player crashes and stale overlays.
+
+Save files under `notes/images/` with a track-prefixed name such as `docker-04-docker-info.png`. Embed each image on its own line after the paragraph it illustrates, then add an italic caption with the timestamp:
+
+```markdown
+![Terminal output from docker info showing Ubuntu 21.10 and the Docker root directory at 01:15:01](../notes/images/docker-04-docker-info.png)
+
+*Video frame at 01:15:01: the lower half of `docker info` - containerd, Ubuntu 21.10, and `/var/lib/docker`.*
+```
+
+Screenshots are evidence, not decoration. Describe what is actually visible, not what the transcript guessed. If a frame contradicts the prose, fix the prose and record the correction; a screenshot of `pshdpdeb` does not belong beside text claiming `ps-hadoop`. Existing repos with no images can be retrofitted in one pass without touching the unrelated code diffs.
+
+The capture is browser work: verify the viewport and fullscreen state from the page, check the saved PNG dimensions, and inspect the frame before embedding it. Ads, bot checks, and transient toasts fail the capture; retry with a fresh page.
+
+### 5.7 Failure modes seen in practice
 
 | Failure | What it looks like | Fix |
 | --- | --- | --- |
@@ -415,6 +445,8 @@ It checks:
 | One H1 per document | Two H1s split the outline |
 
 Warnings do not fail the build; errors do. Link failures are errors.
+
+The checker skips `![...](...)` image embeds because its link regex excludes the leading `!`. When screenshots are part of the deliverable, separately confirm that every referenced image exists under `notes/images/`, that no file is unused, and that every PNG is 1920x1080.
 
 ---
 

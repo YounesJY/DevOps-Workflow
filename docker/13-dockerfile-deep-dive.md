@@ -440,7 +440,7 @@ Put a command that prints the fact you need immediately before the one that fail
 
 ```dockerfile
 RUN which java && java -version
-RUN /usr/local/hadoop_bootstrap.sh
+RUN /usr/local/hdpbootstrap.sh
 ```
 
 The output appears in the build log. If `java` is missing, the first line says so, and the failure is no longer ambiguous.
@@ -510,22 +510,31 @@ A secret mount is available only to that one `RUN` and is not committed to a lay
 
 The lecture ends with a Dockerfile that installs Hadoop, and it is the first file in the course that looks like production work rather than a demo.
 
-The repository has a `containers` directory with several examples. The one used here is `solodist`, and its Dockerfile does six things: start from Ubuntu, copy a bootstrap script, copy the configuration tree, define the Java and Hadoop environment, run the bootstrap, and set the command that starts the services.
+The repository has a `containers` directory with several examples. The one used here is `pseudo-dist`, and its Dockerfile does six things: start from Ubuntu, copy a bootstrap script, copy the configuration tree, define the Java and Hadoop environment, run the bootstrap, and set the command that starts the services.
 
 ```dockerfile
-FROM ubuntu:21.10
+FROM ubuntu:latest
 
 WORKDIR /usr/local
 
-COPY hadoop_bootstrap.sh /usr/local/
-COPY src/ /usr/local/src/
+COPY hdpbootstrap.sh .
+COPY ./src ./src
 
-ENV JAVA_HOME=/usr/local/java
+ENV JAVA_HOME="/usr/local/java"
+ENV PATH="/usr/local/java/bin:${PATH}"
 ENV HADOOP_HOME=/usr/local/hadoop
-ENV PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin
+ENV HADOOP_CONF_DIR=/usr/local/hadoop/etc/hadoop
+ENV HADOOP_MAPRED_HOME=/usr/local/hadoop
+ENV HADOOP_COMMON_HOME=/usr/local/hadoop
+ENV HADOOP_HDFS_HOME=/usr/local/hadoop
+ENV YARN_HOME=/usr/local/hadoop
+ENV PATH="/usr/local/hadoop/bin:${PATH}"
+ENV PATH="/usr/local/hadoop/sbin:${PATH}"
+ENV HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+ENV HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib"
 
-RUN chmod +x /usr/local/hadoop_bootstrap.sh
-RUN ./hadoop_bootstrap.sh
+RUN chmod +x hdpbootstrap.sh
+RUN ./hdpbootstrap.sh
 
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD ["/usr/local/src/start-hadoop.sh"]
@@ -535,14 +544,21 @@ CMD ["/usr/local/src/start-hadoop.sh"]
 | --- | --- |
 | `FROM ubuntu` | A base with a package manager and a shell |
 | `WORKDIR /usr/local` | The directory the rest of the file assumes |
-| `COPY hadoop_bootstrap.sh` | The install script from the build context |
-| `COPY src/` | Hadoop configuration files, already edited |
-| `ENV JAVA_HOME` | The path the JVM tools read |
+| `COPY hdpbootstrap.sh .` | The install script from the build context into `/usr/local` |
+| `COPY ./src ./src` | Hadoop configuration files, already edited, into `/usr/local/src` |
+| `ENV JAVA_HOME`, `ENV PATH` | The JVM path and the Java `bin` directory |
 | `ENV HADOOP_HOME` | The path Hadoop's own scripts read |
-| `ENV PATH=$PATH:...` | Appends both `bin` directories without losing the base image's `PATH` |
+| `ENV HADOOP_CONF_DIR` | The configuration directory the Hadoop daemons read |
+| `ENV HADOOP_MAPRED_HOME`, `HADOOP_COMMON_HOME`, `HADOOP_HDFS_HOME`, `YARN_HOME` | The Hadoop and YARN component paths |
+| `ENV PATH` | Appends the Hadoop `bin` and `sbin` directories without losing the base image's `PATH` |
+| `ENV HADOOP_COMMON_LIB_NATIVE_DIR`, `HADOOP_OPTS` | The native-library directory and the JVM option that points at it |
 | `RUN chmod +x` | Makes the script executable |
-| `RUN ./hadoop_bootstrap.sh` | Does the installation once, at build time |
+| `RUN ./hdpbootstrap.sh` | Does the installation once, at build time |
 | `ENTRYPOINT` + `CMD` | Starts the services once, at run time |
+
+![VSCode Dockerfile for the pseudo-dist Hadoop image with FROM ubuntu:latest, Hadoop environment variables, and chmod on the bootstrap script at 05:42:17](../notes/images/docker-13-hadoop-dockerfile.png)
+
+*Video frame at 05:42:17: the Hadoop Dockerfile in `containers/pseudo-dist` - `FROM ubuntu:latest`, the `HADOOP_*` environment block, and `RUN chmod +x hdpbootstrap.sh`.*
 
 ### What does the bootstrap script do?
 
@@ -580,9 +596,9 @@ The split is the general rule:
 | Build time (`RUN`) | Install packages, download archives, write configuration, compile code |
 | Run time (`CMD` or `ENTRYPOINT`) | Start the process that keeps the container alive |
 
-> ⚠️ Verify: The instructor reads this Dockerfile from the repository rather than typing it, and the transcript mangles several names. The structure above is reconstructed from the walkthrough. Confirm the exact base tag, image names, and the two script names against the video before quoting them.
+> ⚠️ Verify: The instructor reads this Dockerfile from the repository rather than typing it, and the transcript mangles several names. The frame confirms the path `containers/pseudo-dist`, `FROM ubuntu:latest`, `hdpbootstrap.sh`, and the visible instructions; the final `RUN ./hdpbootstrap.sh`, `ENTRYPOINT`, and `CMD` lines sit below the fold and are reconstructed from the walkthrough.
 
-> ⚠️ Verify: He recalls the base tag as `21.2`. Ubuntu has no 21.2 release; the October 2021 release was 21.10, which reached end of life in July 2022. A current build should use a supported LTS such as 22.04 or 24.04.
+> ⚠️ Verify: He recalls the base tag as `21.2`, while the frame shows `FROM ubuntu:latest`. Ubuntu has no 21.2 release; the October 2021 release was 21.10, which reached end of life in July 2022. A current build should use a supported LTS such as 22.04 or 24.04.
 
 ---
 
@@ -597,14 +613,14 @@ FROM openjdk:8
 
 WORKDIR /usr/local
 
-COPY hadoop_bootstrap.sh /usr/local/
-COPY src/ /usr/local/src/
+COPY hdpbootstrap.sh .
+COPY ./src ./src
 
 ENV HADOOP_HOME=/usr/local/hadoop
 ENV PATH=$PATH:$HADOOP_HOME/bin
 
-RUN chmod +x /usr/local/hadoop_bootstrap.sh
-RUN ./hadoop_bootstrap.sh
+RUN chmod +x hdpbootstrap.sh
+RUN ./hdpbootstrap.sh
 
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD ["/usr/local/src/start-hadoop.sh"]
@@ -613,7 +629,7 @@ CMD ["/usr/local/src/start-hadoop.sh"]
 The Java download, extraction, rename, and `JAVA_HOME` setup are gone. The rest of the file is identical, and the second image is built from the same context with a different Dockerfile:
 
 ```bash
-docker build -t ps-hadoop-db -f Dockerfile.db .
+docker build -t pshadoopdeb -f Dockerfile.db .
 ```
 
 ### How do I know what a base image already contains?
@@ -654,7 +670,7 @@ The lecture also names the case where the choice is not yours: a security team m
 The Hadoop build produces tens of thousands of lines, because the package manager and the Hadoop installer both print everything they do.
 
 ```bash
-docker build -t ps-hadoop . > build.txt 2>&1
+docker build -t pshadoop . > build.txt 2>&1
 echo $?
 ```
 
@@ -667,7 +683,7 @@ echo $?
 With BuildKit, `--progress=plain` gives the full step output instead of the compact progress display:
 
 ```bash
-docker build --progress=plain -t ps-hadoop . 2>&1 | tee build.txt
+docker build --progress=plain -t pshadoop . 2>&1 | tee build.txt
 ```
 
 Then read the file instead of scrolling:

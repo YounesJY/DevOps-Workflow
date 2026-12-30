@@ -371,6 +371,10 @@ docker service create \
 
 Open `http://<any-node>:8080`. The diagram shows each node, its role, its CPU and memory, and the tasks placed on it. Scaling the service changes the picture, which is the point: it makes the scheduler's decisions visible.
 
+![Firefox showing the Docker Samples visualizer at localhost:8080 with five Swarm nodes and the viz and web tasks at 07:34:56](../notes/images/swarm-01-visualizer.png)
+
+*Video frame at 07:34:56: the visualizer at `localhost:8080` shows apollo, hera, juno, jupiter, and poseidon with the `viz` and scaled `web` tasks.*
+
 The constraint keeps the visualizer on a manager, because that is where the Docker socket has the cluster view. The bind mount gives the container access to that socket.
 
 > ⚠️ Verify: The visualizer is a sample application, not a production dashboard. It mounts the Docker socket, which is equivalent to root on the host, and its repository warns against production use. Run it on a lab swarm, or replace it with a read-only monitoring tool.

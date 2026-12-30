@@ -78,6 +78,10 @@ The instructor opens the `minikube` cluster, finds the namespaces, then the sing
 
 The tree is a view, not a copy. If a pod is replaced by a rollout, the tree updates because it watches the API; the object identity changes, and the old pod disappears.
 
+![VSCode with the Kubernetes sidebar showing the minikube cluster, k8s.yaml with nodePort 31111, and terminal output for the Service and Deployment at 10:01:42](../notes/images/k8s-06-vscode-kubernetes.png)
+
+*Video frame at 10:01:42: the Kubernetes sidebar beside `k8s.yaml` and the terminal - the NodePort Service on port 31111 and the Deployment at 5/5.*
+
 ---
 
 ## 4. What Can You Do From the Extension?

@@ -192,6 +192,10 @@ Reading the command:
 
 The image is not from Docker Hub. `mcr.microsoft.com` is Microsoft's own registry, and `docker pull` works the same way against it - the registry prefix in the image name is what routes the request.
 
+![VSCode SQL Server sidebar connected to master beside terminal output pulling mcr.microsoft.com/mssql/server:2019-latest at 03:01:43](../notes/images/docker-09-sql-server-container.png)
+
+*Video frame at 03:01:43: the SQL Server extension connects to `master` while the terminal pulls and starts `mcr.microsoft.com/mssql/server:2019-latest`.*
+
 With the container running, a SQL client connects to `localhost,1433` with `sa` and the password. The instructor uses the SQL Server extension for VSCode: server `localhost`, database `master`, SQL login, then creates a database from there. The database is real, and it lives inside the container.
 
 > ⚠️ Verify: The environment variable was `SA_PASSWORD` in the 2019 images and became `MSSQL_SA_PASSWORD` from SQL Server 2022. The password must meet SQL Server's complexity rules or the container exits at startup. Check the image's documentation for the tag you run.

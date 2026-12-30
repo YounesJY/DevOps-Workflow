@@ -189,6 +189,10 @@ Follow one request from a client to a running container.
 | 7 | The `kubelet` reports the result back to the API server |
 | 8 | Controllers keep comparing and correcting from there |
 
+![Xournal sketch of a Kubernetes manager and workers: API server connected to kubectl, the dashboard, and a Python API, with etcd below at 08:46:46](../notes/images/k8s-02-control-plane.png)
+
+*Video frame at 08:46:46: the control-plane sketch - manager with API server and `etcd`, clients (`kubectl`, dashboard, Python REST), and three worker boxes.*
+
 Two things are worth noticing.
 
 First, no component does everything. The API server does not schedule, the scheduler does not start containers, and the kubelet does not decide placement. Each one has one job, and the handoffs are the architecture.

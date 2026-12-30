@@ -73,7 +73,7 @@ curl -L https://downloads.portainer.io/ce-lts/portainer-agent-stack.yml \
 docker stack deploy -c portainer-agent-stack.yml portainer
 ```
 
-The stack name is `portainer`, so the objects are prefixed the same way `atsea` was:
+The stack name is `portainer`, so the objects are prefixed the same way `seastack` was:
 
 ```bash
 docker stack services portainer
@@ -152,14 +152,18 @@ The left sidebar is the object model from the Docker track, arranged as pages.
 
 | Page | What it lists | CLI equivalent |
 | --- | --- | --- |
-| Stacks | Every deployed stack, including `atsea` and `portainer` | `docker stack ls` |
+| Stacks | Every deployed stack, including `seastack` and `portainer` | `docker stack ls` |
 | Containers | Running and stopped containers on the selected environment | `docker container ls -a` |
 | Images | Local images, with tags and sizes | `docker image ls` |
 | Networks | Bridge, overlay, and the stack networks | `docker network ls` |
 | Volumes | Named volumes, including `portainer_portainer_data` | `docker volume ls` |
 | Secrets | Secret metadata, not values | `docker secret ls` |
 
-The instructor opens the `atsea` stack and walks down it. The five services appear, and under them the tasks: `appserver` has two containers because the file asked for two replicas; `database`, `payment_gateway`, and `reverse_proxy` have one each.
+![Portainer Stacks list showing the portainer and seastack stacks with the full left navigation at 08:30:55](../notes/images/swarm-03-portainer-stacks.png)
+
+*Video frame at 08:30:55: Portainer's Stacks list with `portainer` and `seastack`, and the object pages in the left sidebar.*
+
+The instructor opens the `seastack` stack and walks down it. The five services appear, and under them the tasks: `appserver` has two containers because the file asked for two replicas; `database`, `payment_gateway`, and `reverse_proxy` have one each.
 
 He points at the visualizer and repeats the note from the previous chapter: it is not part of the shop, it is there to draw the swarm, and a UI makes it redundant.
 

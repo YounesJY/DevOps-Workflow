@@ -100,6 +100,10 @@ Two components are involved, and the instructor separates them:
 
 When you allocate 4 cores and 8 GB of RAM to a VM, the hypervisor carves them out of the physical machine. A 256-core host can hand 4 cores to one guest and a slice of cores to another.
 
+![Xournal diagram of app, OS, and hardware stacks, a hypervisor layer, a DevOps build-and-ops split, and separate web, app, and database VMs at 00:14:11](../notes/images/docker-01-vm-hypervisor.png)
+
+*Video frame at 00:14:11: the whiteboard links the hypervisor layer to the VM stacks and the DevOps build-versus-ops split.*
+
 ### 5.1 What are the hypervisor types?
 
 | Type                    | Runs on                                         | Example given                           |

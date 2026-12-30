@@ -163,7 +163,7 @@ COPY --chown=1000:1000 f /app/f   # set ownership while copying
 The context is the set of files sent to the Docker daemon at the start of a build.
 
 ```bash
-docker build -t a76/pyflask:version1.1 .
+docker build -t asami76/pyflask:v1.1 .
 ```
 
 The final `.` is the context, not "the folder I happen to be in". It defines the boundary: `COPY` cannot reach outside it, so a parent directory is not available, and moving the Dockerfile does not move the boundary.
@@ -288,8 +288,8 @@ That connects to the rule from earlier chapters: **a container runs one process*
 From the directory containing the Dockerfile:
 
 ```bash
-docker build -t a76/pyflask:version1.1 .
-docker container run -d -p 5000:5000 --name pyflask a76/pyflask:version1.1
+docker build -t asami76/pyflask:v1.1 .
+docker container run -d -p 5000:5000 --name pyflask asami76/pyflask:v1.1
 ```
 
 | Flag | Meaning |
@@ -299,7 +299,7 @@ docker container run -d -p 5000:5000 --name pyflask a76/pyflask:version1.1
 | `-d` | Detached, so the terminal returns |
 | `-p 5000:5000` | Publishes the port; `EXPOSE` alone does not |
 
-The demo then edits `hello.py`, rebuilds with a new tag (`version1.2`), removes the running container, and starts a new one from the new image. The page changes.
+The demo then edits `hello.py`, rebuilds with a new tag (`v1.2`), removes the running container, and starts a new one from the new image. The page changes.
 
 That loop is the point of the chapter. The rebuild is fast because only the instructions after the edited file are re-executed.
 
@@ -310,11 +310,11 @@ A working sequence in full:
 vim hello.py
 
 # rebuild, new tag
-docker build -t a76/pyflask:version1.2 .
+docker build -t asami76/pyflask:v1.2 .
 
 # replace the container
 docker container rm -f pyflask
-docker container run -d -p 5000:5000 --name pyflask a76/pyflask:version1.2
+docker container run -d -p 5000:5000 --name pyflask asami76/pyflask:v1.2
 ```
 
 ---
@@ -334,6 +334,10 @@ Step 7/7 : CMD ["python", "hello.py"]
 ```
 
 That is the classic builder's output. BuildKit prints numbered blocks such as `#4 [2/4] RUN pip install -r requirements.txt` instead, but the steps and the order are the same.
+
+![VSCode with Dockerfile and terminal showing docker build Step 4/7 RUN pip install -r requirements.txt and pyflask image tags in the sidebar at 04:39:43](../notes/images/docker-12-build-step-4.png)
+
+*Video frame at 04:39:43: `docker build` at Step 4/7 installs Flask into `pyflask`, with the v1.1 and v1.0 tags listed in the Docker sidebar.*
 
 Each instruction that changes the filesystem produces a layer. The rest produce metadata.
 
@@ -357,8 +361,8 @@ Each instruction that changes the filesystem produces a layer. The rest produce 
 Two things are stored: layers, and metadata.
 
 ```bash
-docker image inspect a76/pyflask:version1.1
-docker history a76/pyflask:version1.1
+docker image inspect asami76/pyflask:v1.1
+docker history asami76/pyflask:v1.1
 ```
 
 `inspect` shows the metadata the Dockerfile produced:

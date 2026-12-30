@@ -247,6 +247,10 @@ kubectl get replicasets
 
 The old ReplicaSet remains in the history with zero desired replicas; the new one owns the running pods. Refresh the exposed page and the response reports `v=2` and a new pod name. If the new pods fail their readiness checks, the rollout stops and the old pods keep serving.
 
+![Firefox showing Hello Kubernetes bootcamp running kubernetes-bootcamp-684bd555bb-4bsgl v=2 at 192.168.59.100:32169 at 09:52:22](../notes/images/k8s-05-bootcamp-v2.png)
+
+*Video frame at 09:52:22: after the update, the exposed page reports `v=2` and pod `kubernetes-bootcamp-684bd555bb-4bsgl`.*
+
 **As taught:** The update uses `gcr.io/google-samples/kubernetes-bootcamp:v2`.
 
 **Current:** That tag no longer exists in `gcr.io`; the registry now returns a 404 for it. The current tutorial uses `docker.io/jocatalin/kubernetes-bootcamp:v2`, which resolves. The `v1` image at `gcr.io` still works, so only the update step needs the Docker Hub name.

@@ -201,6 +201,10 @@ What you should find:
 | `containerd-shim-runc-v2` | One per running container |
 | `runc` | Only visible during a start, then gone |
 
+![Terminal running ps -elf | grep docker and ps -elf | grep containerd, showing dockerd and containerd processes at 01:48:35](../notes/images/docker-06-dockerd-containerd-processes.png)
+
+*Video frame at 01:48:35: `ps -elf | grep docker` and `grep containerd` show `/usr/bin/dockerd` and `/usr/bin/containerd` on the host.*
+
 If you look for `runc` while containers are idle and find nothing, the engine is not broken - you are seeing the design. The shims are the processes that persist.
 
 ---
